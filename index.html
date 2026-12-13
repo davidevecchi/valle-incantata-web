@@ -1,0 +1,1666 @@
+<!DOCTYPE html>
+<html lang="it" class="lock">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Domani si scala nella Valle Incantata?</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath transform='rotate(-15 12 12)' fill='%23cb7310' fill-rule='evenodd' d='M12 2l8.66 5v10L12 22l-8.66-5V7zM16 12a4 4 0 1 0-8 0a4 4 0 1 0 8 0z'/%3E%3C/svg%3E"> <!-- esagono forato delle stelle, arancio (--c2), ruotato di -10° -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Sharp:opsz,wght,FILL,GRAD@20..48,100..700,1,0&icon_names=add,arrow_outward,casino,check_box,check_box_outline_blank,chevron_right,cloud_done,cloud_off,lock_open,lock_open_right,lock_person,landscape,local_florist,open_in_new,progress_activity,remove,restart_alt,search,snowflake,sunny,temp_preferences_eco,unfold_less,unfold_more,visibility,visibility_off&display=block" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  /* colori del mockup 1: bianco caldo, inchiostro, blu / arancio / verde per le scale */
+  /* tipografia: Space Grotesk per display e titoli (h1, frase, tab, nomi delle vie, gradi, KPI);
+     Inter per testo, etichette (11px maiuscolo) e numeri piccoli (cifre tabellari) */
+  --head:"Space Grotesk",system-ui,sans-serif; --body:Inter,system-ui,sans-serif; --data:var(--body);
+  /* scala tortora: 10 gradini dal bianco (t0) a "Filtri" (t9), luminosità OKLCH con passo crescente (più fitto verso il bianco), tono uniforme (H 75, croma 0,026; 0,021 nel tema scuro; vicino al bianco quanto ci sta); t10 = testo. Tutto il resto pesca da qui */
+  --t0:#ffffff; --t1:#fff7ed; --t2:#fbeede; --t3:#eee2d1; --t4:#dbcfbe; --t5:#c4b8a8; --t6:#a99d8e; --t7:#8a7e70; --t8:#675c4e; --t9:#42382a; --t10:#292013;
+  --bg:var(--t1); --card:var(--t0); --edge:var(--t5); --sector:var(--t3); --hl:var(--t2); --well:var(--t1);
+  /* testo: t10, stesso tono della scala ma un gradino a parte; secondario t9, note t8 (6,5:1 sul bianco; t7 non basta) */
+  --text:var(--t10); --text2:var(--t9); --text3:var(--t8);
+  /* arcobaleno di 6 tinte (OKLCH H 25 rosso, 60 arancio, 95 giallo, 145 verde, 255 blu, 315 viola): croma simile, luminosità più alta per il giallo, così nessuna tinta è spenta o accesa più delle altre. Contrasto testo su bianco ≥ 4,5:1 per rosso, verde, blu, viola (gradi); ≥ 3:1 per arancio e giallo (solo parole grandi e segni) */
+  --c1:#b81c1e; --c2:#cb7310; --c3:#af9313; --c4:#0e8626; --c5:#0a67c5; --c6:#964bb4;
+  --uiaa:var(--c4); --fr:var(--c2); --art:var(--c6); --accent:var(--c5); --red:var(--c1);
+  /* barra della giornata e parole della frase */ --avv:var(--t7); --ink:var(--t9); --disc:var(--t6); --sun:var(--red); --t-tipo:var(--c2); --t-grado:var(--c4); --t-exp:var(--c3); --t-time:var(--c5); --t-zone:var(--c1); --zone-ink:#ca322e; /* parola "zona" sul titolo scuro: --c1 un poco più chiaro (OKLCH L +0,05, stessi croma e tinta), 2,2:1 su t9 invece di 1,8:1; il menu resta rosso --c1 */
+  /* esposizione, da N (0) a S (4): tinte di "plasma" (matplotlib) a luminosità OKLCH costante, così nessun colore pesa più degli altri */ --e0:#8f5de7; --e1:#b34dc8; --e2:#ce3e98; --e3:#de3950; --e4:#c65f06;
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+--t0:#221b11; --t1:#1e170e; --t2:#2c241a; --t3:#3d362b; --t4:#524a3f; --t5:#696055; --t6:#82796d; --t7:#9d9387; --t8:#bab0a3; --t9:#d9cfc1; --t10:#f7eddf;
+  --bg:var(--t1); --card:var(--t0); --edge:var(--t5); --sector:var(--t3); --hl:var(--t2); --well:var(--t3);
+  --text:var(--t10); --text2:var(--t9); --text3:var(--t8);
+  --c1:#f90a1f; --c2:#fd9d44; --c3:#ebc831; --c4:#6ed274; --c5:#56a0fc; --c6:#ca83e9;
+  --avv:var(--t7); --ink:var(--t9); --disc:var(--t6); --zone-ink:var(--c1); --e0:#b595fd; --e1:#da84ec; --e2:#f57ac0; --e3:#fd7e85; --e4:#fd8635;
+}
+*{box-sizing:border-box;scrollbar-width:none} ::-webkit-scrollbar{display:none} /* niente barre di scorrimento: si scorre lo stesso */
+html,body{margin:0}
+body{background:var(--bg);color:var(--text);font:14px/1.5 var(--body);font-feature-settings:"tnum";-webkit-font-smoothing:antialiased} /* cifre a larghezza fissa ovunque: "tnum" si eredita e lo shorthand font non lo azzera */
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+[hidden]{display:none!important}
+
+/* layout: zone a sinistra (fisse), risultati a destra; --m = un solo margine: bordi della pagina e spazio tra zone e contenuto */
+.app{--m:32px;display:grid;grid-template-columns:360px minmax(0,1fr);gap:var(--m);align-items:start;padding:var(--m)}
+#side{position:sticky;top:var(--m);max-height:calc(100vh - 2*var(--m));overflow-y:auto;background:var(--card);border:1px solid var(--edge)}
+main{min-width:0}
+
+/* sidebar */
+.side-head{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--edge)}
+.side-head b{font:600 11px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--text2)}
+.side-head div{display:flex;gap:10px;align-items:center}
+select{font:inherit;color:var(--text);background:var(--card);border:1px solid var(--edge);border-radius:0;padding:8px 10px;width:100%}
+select:focus{outline:2px solid var(--accent);outline-offset:-1px}
+/* caselle di spunta: icone Material Symbols (check_box / check_box_outline_blank), grigie da spente, del colore della scala da accese; tutta l'intestazione è cliccabile */
+.switch{display:flex;align-items:center;gap:8px;flex:none;cursor:pointer}
+.switch input{appearance:none;-webkit-appearance:none;width:22px;height:22px;border:0;position:relative;margin:0;cursor:pointer;flex:none}
+.switch input::after{content:"check_box_outline_blank";position:absolute;inset:0;font-size:22px;color:var(--t8)}
+.switch input:checked::after{content:"check_box";color:var(--c,var(--accent))}
+.switch input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.switch .nm{font:600 15px var(--head);color:var(--text)}
+
+.card{min-width:0}
+.link{color:var(--text3);font-size:12px}.link.ms{font-size:18px;vertical-align:middle}.link:hover{color:var(--text)}
+#shuffle{vertical-align:-4px;line-height:0;margin-left:8px}#shuffle .ms{display:block;font-size:22px;color:var(--red);transform:rotate(12deg);transition:transform .25s}#shuffle:hover .ms{transform:rotate(-8deg)}#shuffle:active .ms{transform:rotate(90deg)}
+#grades{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,3fr) minmax(0,2fr)}#nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+
+.hist{display:flex;align-items:flex-end;height:70px;border-bottom:1px solid var(--edge)}
+.col{flex:1 1 0;height:100%;position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;min-width:0}
+.col i{display:block;width:calc(100% - 2px);background:var(--c);transition:height .25s ease,opacity .15s;position:relative}
+/* colonna ombreggiata: conteggio originale, su tutte le vie senza filtri */
+.col i.all{position:absolute;bottom:0;background:var(--t4)}
+.col i.fr{position:absolute;bottom:0;background:var(--t4)} /* vie con l'ultima ripetizione degli amici in questa stagione, impilata sopra la colonna: ombreggiata come lo sfondo degli altri grafici */
+.col.off i:not(.all){opacity:0}
+.col.over i{background:color-mix(in srgb,var(--c) 50%,var(--bg))}.col.over i.all,.col.over i.fr{background:color-mix(in srgb,var(--t4) 50%,var(--bg))}.col.over:not(.off) i:not(.all):not(.fr){box-shadow:inset 0 0 0 2px var(--c)} /* a metà; scelta: bordo interno di 2px pieno */.col.over::after{content:"";position:absolute;left:0;right:0;top:0;height:18px;background:var(--bg);clip-path:polygon(0 14px,100% 6px,100% 10px,0 18px)} /* colonna oltre la scala (Mai, libera): a metà, fino in cima, tagliata da un "/" del colore del pozzetto alto 6–18px: il suo centro (12px = pad) è la cima della colonna più alta */
+.col:hover i:not(.all){filter:brightness(1.15)}
+/* asse: una colonna per grado, tutte larghe uguali; etichetta solo per i gradi senza + o - */
+.axis{display:flex}
+.axis span{flex:1 1 0;min-width:0;display:flex;justify-content:center;font:11px var(--data);color:var(--text3);padding-top:4px;white-space:nowrap}
+.axis span.out{opacity:.5}
+
+/* doppio slider: con l'istogramma i pollici sono centrati sulla prima e sull'ultima colonna */
+.dual{position:relative;height:24px;margin:4px calc(50% / var(--n) - 9px) 0}
+.dual .track{position:absolute;left:9px;right:9px;top:10.5px;height:3px;border-radius:2px;background:var(--t5)}
+.dual .fill{position:absolute;top:0;bottom:0;background:var(--c);border-radius:2px}
+.dual input{position:absolute;inset:0;width:100%;height:24px;margin:0;appearance:none;-webkit-appearance:none;background:none;pointer-events:none}
+/* pollice = barretta piatta come le colonne dell'istogramma; 18px di ingombro (serve all'allineamento), disegnata larga 5px con clip-path */
+.dual input::-webkit-slider-thumb{-webkit-appearance:none;pointer-events:auto;width:18px;height:16px;border:0;border-radius:0;background:var(--c);clip-path:inset(0 6.5px);cursor:grab;transition:clip-path .12s}
+.dual input::-moz-range-thumb{pointer-events:auto;width:18px;height:16px;border:0;border-radius:0;background:var(--c);clip-path:inset(0 6.5px);cursor:grab;transition:clip-path .12s}
+.dual input:hover::-webkit-slider-thumb,.dual input:focus-visible::-webkit-slider-thumb{clip-path:inset(0 5.5px)}.dual input:hover::-moz-range-thumb,.dual input:focus-visible::-moz-range-thumb{clip-path:inset(0 5.5px)}
+.dual input::-moz-range-track{background:none}
+
+/* scala esclusa: grafico spento, slider bloccato */
+.grade .cnt{color:var(--text3);font-weight:400;font-size:12px}
+.grade.excluded .hist,.grade.excluded .dual{--c:var(--t5)} /* scala esclusa: colonne e slider in t5, sopra le colonne "tutte le vie" (t4) */
+.grade.excluded .dual input{pointer-events:none}
+.grade.excluded .dual input::-webkit-slider-thumb{pointer-events:none}
+.grade.excluded .dual input::-moz-range-thumb{pointer-events:none}
+.grade.excluded .cnt{font-size:0}.grade.excluded .cnt::after{content:"· escluse";font-size:12px}
+
+.show-btn{display:none}
+
+/* main */
+.tools{display:flex;align-items:stretch;gap:8px}
+.btn{border:1px solid var(--edge);background:var(--card);border-radius:0;padding:6px 14px;font-size:13px;color:var(--text2);white-space:nowrap}
+.btn:hover{color:var(--text);background:var(--t2);border-color:var(--t5)}
+.btn.filters-btn{display:none}
+@keyframes spin{to{transform:rotate(1turn)}} /* salvataggio su GitHub in corso */
+
+.chips{display:flex;flex-wrap:wrap;gap:6px;flex:1;min-height:30px;align-items:center}
+/* chip: pastiglia piena t3, senza bordo; al passaggio t4 e la ✕ diventa rossa */
+.chip{color:var(--text);display:inline-flex;align-items:center;gap:6px;height:28px;background:var(--t3);padding:0 6px 0 8px;font-size:12.5px;letter-spacing:.01em;font-variant-numeric:tabular-nums;transition:background .15s,color .15s}
+.chip .k{color:var(--text3)}.chip b{font-weight:500}
+.chip:hover{background:var(--t4);color:var(--text)}.chip::after{content:"✕";color:var(--text3);font-size:11px;transition:color .15s}.chip:hover::after{color:var(--red)}
+.chip:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+
+.toolbar:has(.chips:empty){display:none} /* senza filtri attivi niente fascia vuota */
+.toolbar{display:flex;justify-content:flex-end;align-items:center;gap:10px;margin-bottom:14px;color:var(--text2)}
+/* ordinamento nella cella sinistra dell'intestazione: select e verso in un solo controllo */
+/* testo come le altre intestazioni (12px maiuscolo): "ORDINA PER: NOME ⌄ ↑", senza riquadro; fondo tenue al passaggio */
+.sorth{container-type:inline-size;display:flex;align-items:center;gap:8px}@container (max-width:250px){.sorth label{display:none}} /* colonna stretta: resta solo il menu */.sorth label{color:var(--text3);white-space:nowrap;margin:0 -6px 0 8px}
+.sortbox{display:flex;align-items:baseline;gap:2px}
+.sortbox select{appearance:none;field-sizing:content;width:auto;height:auto;margin:-3px 0;padding:3px 20px 3px 8px;border:0;background:none;font:inherit;letter-spacing:inherit;text-transform:inherit;color:var(--text);cursor:pointer;--c:var(--text)} /* --c: colore del menu .menu che apre */
+.sortbox .btn{margin:-3px 0;padding:3px 5px;border:0;background:none;font-size:13px;line-height:1;color:var(--text)}
+.sortbox.on :is(select,.ch,#dir){color:var(--red)}.sortbox:not(.on) #dir{display:none}.sortbox:has(#grp) :is(select,.ch){color:var(--red)} /* raggruppa per: sempre in rosso */#all{border:0;background:none;color:var(--text)}#all:hover{background:color-mix(in srgb,currentColor 8%,transparent)}#all .ms{font-size:16px} /* apri/chiudi tutte le pareti, prima di "Ordina per", come il verso */
+:is(#dir,#all){display:inline-grid;place-items:center;width:20px;height:20px;padding:0;margin:-3px 0} /* quadrati uguali, sulla linea di base del testo */
+#all{margin-left:5px} /* centro a 27px dal bordo, come il chevron delle pareti: 12 + 5 + 10 = 12 + 6 + 9 */ /* ordina una colonna: il verso sta nella sua intestazione */
+.sortbox select:hover,.sortbox select.open,.sortbox .btn:hover{background:color-mix(in srgb,currentColor 8%,transparent)}
+
+/* lista vie: <details> nativo, una riga = summary */
+/* filtri attivi, ordinamento e intestazione restano in alto insieme; l'intestazione chiude in alto la scheda della lista */
+.list-head{position:sticky;top:0;z-index:3;background:var(--bg);padding-top:8px;margin-top:-8px}
+.list{overflow-x:clip;border-bottom:2px solid var(--ink)} /* chiude la tabella come la riga d'intestazione .row; clip e non hidden: hidden toglie lo sticky alle intestazioni di parete. Solo in orizzontale: il menu del segnalibro dell'ultima riga esce sotto */
+/* righe, intestazione e fasce di parete: le stesse colonne, così grado ed esposizione cadono sotto le intestazioni */
+.row,.route>summary,.gh{display:grid;grid-template-columns:minmax(0,1fr) var(--r-grade,160px) var(--r-len,80px) var(--r-tot,64px) var(--r-bar,150px) var(--esp,64px); /* colonne larghe quanto il contenuto più largo (fitCols), la barra quanto la sua legenda; lo spazio in più va al nome */gap:clamp(12px,1.2vw,32px); /* stesso spazio tra tutte le colonne, cresce con lo schermo */align-items:center}
+.row{padding:8px 16px 8px 12px;align-items:end;font:600 12px var(--body);text-transform:uppercase;letter-spacing:.08em;color:var(--text2);border-bottom:2px solid var(--ink)}
+.route{border-bottom:1px solid var(--edge)}
+.route:last-child{border-bottom:0}
+.route>summary{list-style:none;cursor:pointer;padding:10px 16px 10px 12px;height:64px} /* tutte le righe uguali; stessi margini della fascia e dell'intestazione: le stesse colonne, al pixel. A destra 16px, come il nome della via a sinistra (12 + 4) */
+.route>summary::-webkit-details-marker{display:none}
+.route>summary{position:relative}.bmw{position:absolute;left:0;top:0}.bmw:hover{z-index:2} /* sotto le fasce fisse; sopra le righe dopo solo col menu aperto */.bm{display:block;width:14px;height:20px;background:var(--red);clip-path:polygon(0 0,100% 0,100% 100%,50% 71%,0 100%);color:#fff;font:700 10px/14px var(--head);text-align:center}.bm.no{background:var(--t3)}.bm.sv{position:relative;background:color-mix(in srgb,var(--c2) 30%,transparent)}.bm.rd{background:color-mix(in srgb,var(--red) 30%,transparent)}.bm.rd::before{background:var(--red)}.bm.sv::before{content:"";position:absolute;inset:0;background:var(--c2);clip-path:path(evenodd,"M0 0H14V20L7 14.2L0 20ZM2 2H12V15.7L7 11.6L2 15.7Z")} /* segnalibro sulle vie ripetute: appeso al bordo alto, nei 24px prima del nome (0 + 14 + 10); dentro, le volte se più di una */
+.route>summary:hover{background:var(--hl)}
+.route[open]>summary{background:var(--hl)}
+.r-name b{display:block;font:700 16px/1.3 var(--head);letter-spacing:-.005em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sub{color:var(--text2);font-size:13px;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.r-name .via{font-weight:600}.r-name .set{font-weight:400;font-size:14px}
+.gh{position:sticky;top:calc(var(--lh,0px) - 1px + var(--d,0) * 63px);z-index:1;width:100%;min-height:64px;padding:0 16px 0 12px;border-block:1px solid var(--text3);background:var(--sector);font:700 14px var(--body);text-align:left;cursor:pointer} /* linee sopra e sotto la fascia: grigie; fissa sotto l'intestazione della lista; -1px: la linea sopra la fascia sta sotto l'intestazione, senza spazio */
+/* ogni parete è un blocco a sé: la fascia resta fissa solo finché ci sono le sue vie (chiusa, scorre via normalmente) */
+.gh[aria-expanded=false]{position:static} /* sticky solo da aperta */
+.gh.fatte{background-image:linear-gradient(var(--red),var(--red)),linear-gradient(var(--c2),var(--c2)),linear-gradient(var(--sector),var(--sector)),linear-gradient(var(--card),var(--card));background-size:5px var(--p),5px var(--q),5px var(--gap),5px 100%;background-position:0 0,0 calc(var(--p) + var(--gap)),0 var(--p),0 0;background-repeat:no-repeat} /* parete con vie fatte o da fare: bordo sinistro del colore del pannello delle zone; dall'alto in rosso la quota fatta, poi in arancio la quota da fare (almeno 2px ciascuna, a pixel interi); tra le due, se ci sono entrambe, 1px del colore della fascia */
+.gb.shut{height:0;overflow:hidden;visibility:hidden} /* chiusa ma ancora in layout: fitCols e placeTot continuano a misurare le righe */
+.gh b{font-size:18px;white-space:nowrap;color:var(--ink)}
+.gh .gcw{display:flex;flex-direction:column;align-items:flex-end;gap:4px;margin-right:8px;flex:none}.gh .gcw>span{display:flex;align-items:baseline;gap:4px}.gh .gf{font:700 12px/1 var(--body);color:var(--text2)}.gh .gf:empty{display:none} /* vie della parete e, sotto, quante sono fatte */.gh .gc{font:700 15px/1 var(--body);color:var(--red);min-width:22px;text-align:right} /* il numero in colore, allineato a destra così le unità cadono in colonna;, "vie" come il percorso Monti – Gruppo */
+.gh .gn{display:flex;align-items:center;gap:6px;min-width:0;padding-left:calc(var(--d,0) * 16px)}.gh .gp{font-weight:400;color:var(--text3)}.gp .s::after{content:"\203A";margin:0 4px}.gp .e,.gp .s.h{display:none}.gp.c .e{display:inline} /* percorso: i livelli di mezzo diventano … se la colonna non basta (fitPath) */.gh .gn>b{margin-right:4px;position:relative;line-height:1;flex:none} /* nome della parete sempre intero; si accorcia solo il percorso */
+/* giudizio medio sotto il nome, 8px sotto; al passaggio sulla fascia come i dettagli delle righe: nome e percorso salgono, le stelle compaiono e salgono con loro */
+/* seconda riga sotto il nome: le stelle */
+.gh .g2{position:absolute;left:0;top:calc(100% + 8px);height:13px;display:flex;align-items:center;gap:8px;white-space:nowrap}.gh .g2 .rate{flex:none}
+@media (hover:hover){
+  .gh{--ease:.22s cubic-bezier(.2,.7,.2,1)}
+  .gh .gn>b{transition:transform var(--ease)}.gh .g2{top:calc(100% + 10px);opacity:0;pointer-events:none;transition:opacity var(--ease),transform var(--ease)}
+  .gh:has(.grate):hover .gn>b{transform:translateY(-10.5px)} /* nome (18px) + 8px + seconda riga (13px) al centro: sale di (8 + 13) / 2 */.gh:hover .g2{opacity:1;pointer-events:auto;transform:translateY(-2px)}
+}
+.gh .gi{display:contents}.gh .gi .guiaa{color:var(--uiaa)}.gh .gi .gfr{color:var(--fr)}.gh .gi .gart{color:var(--art)}
+.gh .gg{grid-column:2;display:flex;justify-content:center;white-space:pre}
+/* sotto ogni intervallo di grado, centrato: quante vie hanno il primo grado in quella scala, nel colore della scala */
+.gh .gg1{position:relative}.gh .gg1>i{position:absolute;left:50%;top:calc(100% + 8px);translate:-50% 0;min-width:18px;padding:0 5px;font:700 12px/16px var(--body);font-style:normal;letter-spacing:0;text-align:center;color:var(--t1);background:var(--k)}.gh .gt{grid-column:5;display:flex}.gh .gt .day{flex:1;background:linear-gradient(var(--t4),var(--t4)) center/100% 2px no-repeat}
+/* sviluppo (più corta › più lunga) sotto "Sviluppo", allineato a destra; quota mediana sotto, come il dislivello nelle righe */
+.gh .gi .glen{grid-column:3;justify-self:end;display:flex;flex-direction:column;align-items:flex-end;gap:8px;white-space:nowrap}
+.gh .glen>b,.gh .gtot>b{font:700 15px/1 var(--head);letter-spacing:.04em;color:var(--text)}.gh .gi .gtot{grid-column:4;justify-self:end;white-space:nowrap}.gh .glen>b.na{color:var(--text3)}.gh .glen>span{font-size:12px;line-height:1}
+/* fascia: valori ed etichette al passaggio con riga di 1em, così gli 8px di distacco valgono dal testo (nome e stelle, gradi e conteggi, sviluppo e quota) */
+.gh .gi .gl{font:700 15px/1.25 var(--head);letter-spacing:.04em;white-space:nowrap}.gh .gi .gg .gl{line-height:1}.gh .gi .esp{grid-column:6;font:600 14px/1.25 var(--head);letter-spacing:-.01em;color:var(--text)} /* grado e esposizione come nelle righe delle vie */
+@media (hover:hover){ /* al passaggio sulla fascia, come nelle righe: gradi e sviluppo salgono, conteggi per tipo e quota compaiono sotto */
+  .gh .gi .glen{position:relative;align-self:stretch;justify-content:center}
+  .gh .glen>b,.gh .gg{transition:transform var(--ease)}
+  .gh .glen>span{position:absolute;right:0;top:calc(50% + 7.5px - 10px + 8px + 10px);opacity:0; /* metà dello sviluppo (15px), salita dello sviluppo, 8px di distacco, salita della quota */pointer-events:none;transition:opacity var(--ease),transform var(--ease)}
+  .gh:hover .glen:has(>span)>b{transform:translateY(-10px)} /* sviluppo (15px) + 8px + quota (12px) al centro: (8 + 12) / 2 */.gh:hover .gg:has(i){transform:translateY(-12px)} /* gradi: (8px + 16px del conteggio) / 2, così gradi e conteggi stanno al centro della fascia */.gh:hover .glen>span{opacity:1;pointer-events:auto;transform:translateY(-10px)}
+  /* conteggi: dentro i gradi, salgono con loro (come le stelle sotto il nome) */
+  .gh .gg1>i{top:calc(100% + 10px);opacity:0;pointer-events:none;transition:opacity var(--ease),transform var(--ease)}.gh:hover .gg1>i{opacity:1;pointer-events:auto;transform:translateY(-2px)}
+}
+@media (max-width:1250px){.gh .glen>span{display:none}}
+@media (max-width:900px){.gh{display:flex}.gh .gi{display:none}}
+.gh span{font:400 13px var(--body);color:var(--text2)}
+.r-name .sub{margin-top:6px}
+.sub .loc{display:inline-block;vertical-align:top;max-width:0;overflow:hidden;opacity:0;transition:max-width .3s ease,opacity .3s ease}.route>summary:hover .sub .loc,.sub .loc:first-child{max-width:40ch;opacity:1} /* senza stelle il comune è sempre visibile */ /* comune solo al passaggio */
+/* link alla relazione dopo stelle e comune: sempre visibile al tocco, solo al passaggio col mouse; un link dentro summary apre la pagina senza aprire la scheda */
+.sub .rate{vertical-align:-1.75px}.sub .dot{margin:0 8px}.sub .ext{display:inline-block;margin-left:12px;font-size:18px;padding:1px;vertical-align:-4.25px; /* stelle e icona centrate sulle maiuscole del comune (misurato) */color:var(--t8);text-decoration:none;transition:opacity .3s ease,background .15s,color .15s}.sub .ext:hover{background:var(--t8);color:var(--card)}
+/* menu del segnalibro, al passaggio: ripetuta oggi, ieri, o con la scheda (Salva) */
+.bmm{display:none;position:absolute;top:100%;left:0;flex-direction:column;min-width:100px;border:1px solid var(--edge);background:var(--card)}.bmw:hover .bmm{display:flex}
+.bmm button{padding:5px 10px;border:0;background:none;text-align:left;font:500 14px var(--head);color:var(--text);cursor:pointer;white-space:nowrap}.bmm button:hover{background:var(--hl);color:var(--red)}.bmm [data-quick=""]{color:var(--c2)}.bmm [aria-pressed=true]::after{content:" ✓"}
+@media (hover:hover){.sub .ext{opacity:0}.route>summary:hover .sub .ext{opacity:1}}
+.n{font:13px var(--data);color:var(--text)}
+/* sviluppo sopra, dislivello sotto, allineati a destra */
+.r-len{display:flex;flex-direction:column;gap:4px;align-items:flex-end;white-space:nowrap}
+.r-len b,.r-tot b{font:700 17px/1.25 var(--head);letter-spacing:.04em;color:var(--text)}.r-len b.na,.r-tot b.na{color:var(--text3)} /* ore come lo sviluppo */.r-len span{font:12px var(--data);color:var(--text2)}
+.n.na{color:var(--text3)}
+/* gradi in libera su una riga, separati da virgola e colorati per scala; obbligato sotto */
+.r-grade{display:flex;flex-direction:column;align-items:center;gap:4px;white-space:nowrap}.row>:not(.sorth){text-align:center}.row .day-h{align-items:center} /* intestazioni al centro della colonna, tranne l'ordinamento */
+.gl{font:700 17px/1.25 var(--head);letter-spacing:.04em;color:var(--text3)}.gl .sep,.gh .gi .gl.gsep{font-weight:400;color:var(--t8)} /* virgola tra i gradi: normale, nelle vie e nelle pareti */
+.r-times{min-width:0;align-self:center}
+/* grado, sviluppo e barra hanno la stessa altezza (--bar): le etichette sotto cadono tutte alla stessa quota, con lo stesso distacco */
+:root{--bar:24px}
+.r-grade .gl,.r-len>b,.r-tot>b{line-height:var(--bar)}
+/* ore: durata complessiva, allineata a destra come lo sviluppo */
+.r-tot{display:flex;justify-content:flex-end;white-space:nowrap}
+/* dettagli al passaggio sulla riga (o a riga aperta): grado obbligato, dislivello e etichette dei tempi.
+   Tutti uguali: il valore principale sale di 10px, il dettaglio compare sotto con dissolvenza e sale insieme; fuori dal flusso, così la riga non cambia altezza.
+   A riposo il valore principale è centrato nella riga. Sul tocco (senza hover) i dettagli restano visibili. */
+@media (hover:hover){
+  .route>summary{--ease:.22s cubic-bezier(.2,.7,.2,1);--up:-10px;--lift:-9.5px;--lift-t:-11.5px} /* ogni cella centrata da sola: valore + 4px + etichetta (15px) al centro della riga, quindi il valore sale di (4 + 15) / 2; la barra ha 8px di distacco: sale di (8 + 15) / 2; --up: salita delle etichette mentre compaiono */
+  .r-grade,.r-len{position:relative;align-self:stretch;display:flex;flex-direction:column;justify-content:center} /* celle alte quanto la riga, contenuto centrato: stesso riferimento per tutte */
+  .r-grade .gl,.r-len>b{transition:transform var(--ease)}
+  .r-grade .obbl,.r-len>span{position:absolute;left:0;right:0;top:calc(50% + var(--bar) / 2 + var(--lift) + 4px - var(--up));height:15px;line-height:15px;margin:0;opacity:0;transition:opacity var(--ease),transform var(--ease)}
+  .r-grade .obbl{text-align:center}.r-len>span{text-align:right}
+  .route>summary:hover .r-grade:has(.obbl) .gl,.route[open]>summary .r-grade:has(.obbl) .gl,
+  .route>summary:hover .r-len:has(>span)>b,.route[open]>summary .r-len:has(>span)>b{transform:translateY(var(--lift))} /* valore principale: 4px sopra l'etichetta; sale solo se c'è un dettaglio da mostrare */
+  .route>summary:hover .obbl,.route>summary:hover .r-len>span,.route[open]>summary .obbl,.route[open]>summary .r-len>span{opacity:1;transform:translateY(var(--up))}
+  /* tempi: come grado e sviluppo, la barra sale e le etichette compaiono alla stessa quota di obbligato e dislivello (stesso fondo) */
+  .r-times{position:relative;align-self:stretch;display:flex;flex-direction:column;justify-content:center}
+  .r-times .day{transition:transform var(--ease)}
+  .r-times .day-t{position:absolute;left:0;right:0;top:calc(50% + 2.5px + var(--lift-t) + 8px - var(--up));margin:0;opacity:0;transition:opacity var(--ease),transform var(--ease);pointer-events:none}
+  .route>summary:hover .r-times:has(.day-t span) .day,.route[open]>summary .r-times:has(.day-t span) .day{transform:translateY(var(--lift-t))}
+  .route>summary:hover .day-t,.route[open]>summary .day-t{opacity:1;transform:translateY(var(--up))} /* barra (5px) + 8px + etichette: centrate nella cella */
+  .route>summary:hover .day-t span,.route[open]>summary .day-t span{pointer-events:auto} /* tooltip solo da visibili; lo spazio tra le etichette resta della riga */
+}
+/* barra della giornata: avvicinamento + via + discesa su 0–12 h; la linea rossa è la luce di oggi. Alta 5px */
+.day{position:relative;isolation:isolate;display:flex;height:5px;background:linear-gradient(var(--t4),var(--t4)) center/100% 2px no-repeat}
+.day i,.leg i{display:block;height:100%}
+.day i+i{border-left:2px solid transparent;background-clip:padding-box} /* 2px tra i tratti, presi dal tratto stesso: la scala resta esatta */
+.s-a{background:var(--avv)}.s-v{background:var(--ink)}.s-d{background:var(--disc)}
+.day::after{content:"";position:absolute;left:var(--light);top:-3px;bottom:-3px;width:3px;background:var(--sun)}
+/* etichette dei tempi centrate sotto il proprio segmento; placeTot le sposta a destra se si toccano */
+.day-t{position:relative;height:15px;margin-top:4px;font:12px/15px var(--data);color:var(--text2)}
+.day-t i{font-style:normal;line-height:0}.day-t i.ob{font-size:18px} /* ↗ ↘ sono più piccole di ↑; line-height 0: la freccia non cambia l'altezza, tutte le etichette hanno la stessa linea di base */
+.day-t span{position:absolute;display:flex;align-items:baseline;gap:3px;top:0;left:var(--c);transform:translateX(-50%);white-space:nowrap}
+.day-h{display:flex;flex-direction:column;gap:4px;text-transform:none} /* come le altre intestazioni (11px, 600, spaziatura), ma in minuscolo */
+.leg{display:flex;gap:8px;align-items:center;white-space:nowrap;width:max-content}.leg span{display:flex;align-items:center;gap:4px}.leg i{width:8px;height:8px}
+.leg .sun-l{color:var(--sun)}.leg .sun-l i{width:3px;height:11px;background:var(--sun)}
+/* frase-filtro: ogni parola è un <select> nativo */
+/* scheda "Cosa cerchi?": due colonne, a sinistra la frase, a destra conteggio e comando; --g = passo unico di spazio */
+.ask{--g:28px;display:grid;grid-template-columns:minmax(0,1fr) 260px;background:var(--card);border:1px solid var(--edge);margin:0 0 20px}
+.ask-k{display:flex;align-items:center;min-height:32px;font:600 15px var(--body);letter-spacing:.04em;font-variant-caps:all-small-caps;color:var(--text3)} /* lettere in maiuscoletto, cifre alte: i numeri spiccano */
+.ask p{margin:8px 0 0;min-height:3em;font:500 clamp(20px,2.2vw,28px)/1.5 var(--head);letter-spacing:-.015em} /* min-height: spazio per 2 righe (line-height 1.5): il riquadro non salta tra frasi corte e lunghe */
+.tok{appearance:none;-webkit-appearance:none;field-sizing:content;width:auto;max-width:100%;font:inherit;line-height:1.4;color:var(--c,var(--text));border:0;border-bottom:3px solid transparent;background:linear-gradient(90deg,currentColor var(--d,2px),transparent 0) 0 100%/calc(var(--d,2px) + 5px) var(--d,2px) repeat-x border-box;border-radius:0;padding:0 4px;cursor:pointer} /* puntini disegnati col gradiente: border dotted non regola lo spazio (5px) */
+.tok:not(:has(option:first-child:checked)){font-weight:700;--d:3px;border-bottom-color:currentColor;background-image:none} /* parola scelta (non la prima voce, "qualsiasi"): grassetto e sottolineatura piena */
+.tok:not(:has(option:first-child:checked)){background-color:color-mix(in srgb,currentColor 8%,transparent)}
+.tok:hover,.tok.open{background-color:color-mix(in srgb,currentColor 8%,transparent)}
+.tok:not(:has(option:first-child:checked)):hover,.tok.open:not(:has(option:first-child:checked)){background-color:color-mix(in srgb,currentColor 18%,transparent)} /* parola scelta: più marcato al passaggio */
+.tok:focus{outline:none}.tok:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tok option{color:var(--text);background:var(--card);font:14px var(--body);letter-spacing:0}
+/* menu delle parole (frase e briciole): popover piatto al posto del menu nativo, voci nel colore della parola */
+.menu{position:fixed;inset:auto;margin:0;min-width:160px;max-height:min(355px,50vh);overflow:auto;border:1px solid var(--c);background:var(--card);padding:0;color:var(--text);font:500 16px var(--head);letter-spacing:-.01em}
+/* voci come le parole della frase: sottolineatura a puntini e fondo tinto al passaggio */
+.menu button{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:none;border:0;border-radius:0;padding:5px 10px;cursor:pointer;white-space:nowrap;text-decoration:underline dotted 2px transparent;text-underline-offset:5px}
+.menu button:hover,.menu button:focus-visible{outline:none;color:var(--c);text-decoration-color:currentColor;background:color-mix(in srgb,var(--c) 8%,transparent)}
+.menu button.on{color:var(--c);font-weight:700}.menu.so button.on{color:var(--red)} /* ordina e raggruppa: la voce scelta in rosso */
+/* zone a cascata: un nodo con figli apre a lato il suo sottomenu; fixed perché l'overflow del menu non lo tagli (posizione dal JS) */
+.menu .grp>button::after{content:"›";padding-left:8px;color:var(--text3)}
+.menu .subs{display:none;position:fixed;min-width:180px;max-height:calc(100vh - 12px);overflow:auto;border:1px solid var(--c);background:var(--card)}
+.menu.zm{max-height:min(680px,85vh)} /* primo livello delle zone: tutti i gruppi senza scorrere */
+.menu .grp:has(.subs .on)>button{color:var(--red)} /* zone sopra quella scelta: il percorso in rosso */
+.menu .grp:hover>.subs{display:block}.menu .grp:hover>button{color:var(--c);background:color-mix(in srgb,var(--c) 8%,transparent)}
+.menu button.ph{color:var(--text3)} /* segnaposto (prima voce) grigio in tutti i menu */
+.menu button:has(.n){display:flex;align-items:center}.menu .n{order:1;margin-left:auto;padding-left:16px;color:var(--text3)} /* numero di vie a destra; la › dei gruppi resta dopo il nome */
+.menu button.zero{opacity:.45}
+.menu.gm{overflow:visible}.menu.gm .grp{display:flex;width:max-content;min-width:100%}.menu.gm .grp button{width:auto}.menu.gm .subs{position:static;border:0;min-width:0;max-height:none;overflow:visible;background:none}.menu.gm .subs{display:flex}.menu.gm>.grp:not(:hover):has(.on) button:not(.on){display:none}.menu.gm>.grp:not(:hover):not(:has(.on)) .subs{display:none}.menu.gm>.grp:hover{background:var(--card);outline:1px solid var(--c);outline-offset:-1px} /* raggruppa per: a riposo solo il livello scelto (o Monti); al passaggio tutti in una riga, Monti › Gruppi › … › Settori, oltre il bordo a destra */
+.nw{white-space:nowrap}
+/* bussola piccola: un settore per esposizione, nord in alto */
+.mini{width:32px;height:32px;display:block;flex:none}
+.esp{display:flex;align-items:center;gap:6px;font:600 14px/1.25 var(--head);letter-spacing:-.01em;color:var(--text)}
+/* disco grigio, settori colorati per sole: S-SE-SO caldi, N-NE-NO freddi, E-O neutri */
+.mini .disc{fill:var(--well);stroke:var(--edge);stroke-width:1px;vector-effect:non-scaling-stroke}
+.mini path{fill:var(--k);stroke:var(--k);stroke-width:.4;stroke-linejoin:round} /* il bordo copre le fessure bianche tra spicchi vicini */
+
+/* giudizio: 5 stelle disegnate in SVG (maschera), grigie sotto e colorate sopra, tagliate a --r / 5 (mezza stella = mezza forma).
+   Stupenda (5,5) = 5 stelle + un "+" nello stesso stile (stesso riempimento, stesso spazio di 2/24 di cella prima della forma; cella larga 18/24), con i colori dell'arcobaleno.
+   Forme proprie e non glifi: ★ e ✚ vengono da font diversi a seconda del sistema e non si somigliano. */
+.rate{--s:13px;--m5:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 24'%3E%3Cpath transform='translate(0) rotate(15 12 12)' fill-rule='evenodd' d='M12 2l8.66 5v10L12 22l-8.66-5V7zM16 12a4 4 0 1 0-8 0a4 4 0 1 0 8 0z'/%3E%3Cpath transform='translate(24) rotate(15 12 12)' fill-rule='evenodd' d='M12 2l8.66 5v10L12 22l-8.66-5V7zM16 12a4 4 0 1 0-8 0a4 4 0 1 0 8 0z'/%3E%3Cpath transform='translate(48) rotate(15 12 12)' fill-rule='evenodd' d='M12 2l8.66 5v10L12 22l-8.66-5V7zM16 12a4 4 0 1 0-8 0a4 4 0 1 0 8 0z'/%3E%3Cpath transform='translate(72) rotate(15 12 12)' fill-rule='evenodd' d='M12 2l8.66 5v10L12 22l-8.66-5V7zM16 12a4 4 0 1 0-8 0a4 4 0 1 0 8 0z'/%3E%3Cpath transform='translate(96) rotate(15 12 12)' fill-rule='evenodd' d='M12 2l8.66 5v10L12 22l-8.66-5V7zM16 12a4 4 0 1 0-8 0a4 4 0 1 0 8 0z'/%3E%3C/svg%3E") 0 0/calc(5 * var(--s)) var(--s) no-repeat;--m:var(--m5);position:relative;display:inline-block;vertical-align:-1px;width:calc(5 * var(--s));height:var(--s)}
+.rate.top{width:calc(5.75 * var(--s));--m:var(--m5),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 24'%3E%3Cpath d='M7 5h4v5h5v4h-5v5H7v-5H2v-4h5z'/%3E%3C/svg%3E") right/calc(.75 * var(--s)) var(--s) no-repeat}
+.rate::before,.rate::after{content:"";position:absolute;inset:0;-webkit-mask:var(--m);mask:var(--m);background:var(--t6)}
+.rate::after{right:auto;width:calc(min(var(--r), 5) / 5 * 100%);background:var(--sun)}
+/* un colore dell'arcobaleno per ogni cella (rosso → blu), il "+" da indaco a viola */
+.rate.top::after{background:linear-gradient(90deg,var(--c1) 0 var(--s),var(--c2) 0 calc(2 * var(--s)),var(--c3) 0 calc(3 * var(--s)),var(--c4) 0 calc(4 * var(--s)),var(--c5) 0 calc(5 * var(--s)),var(--c6) 0)}
+.obbl{font:12px var(--data);color:var(--text2)}.obbl b{font-weight:400;color:var(--text3)}
+/* scheda aperta: ogni campo largo quanto il suo testo, vanno a capo da soli; linea sottile sotto la riga, link in fondo a destra */
+.route[open]{background:var(--hl)}
+.detail{margin:0 16px;padding:18px 0 16px;border-top:1px dashed var(--edge);display:flex;flex-wrap:wrap;align-items:flex-end;gap:18px 48px}
+.detail dl{margin:0;align-self:flex-start}
+.detail dt{font:600 11px var(--body);color:var(--text3);text-transform:uppercase;letter-spacing:.08em}
+.detail dd{margin:6px 0 0;font:500 15px/1.35 var(--body);color:var(--text)}
+.detail .go{margin-left:auto}
+.detail .cf{font:inherit;color:inherit;background:var(--t1);border:1px solid var(--edge);border-radius:0;padding:4px 8px}.detail .cf:focus{outline:2px solid var(--accent);outline-offset:-1px}.detail .cf[data-f="Note"]{width:100%}.detail .cf[type=date]{width:10em} /* larga quanto il segnaposto gg/mm/aaaa (misurata in Firefox), anche con la data scritta */
+.rips{flex-basis:100%;display:grid;grid-template-columns:max-content max-content max-content 1fr auto;align-items:start;gap:12px 24px}.rip input[data-f="Data ripetizione"],.cf.todo{width:100%;box-sizing:border-box}.rip textarea.cf{width:100%;box-sizing:border-box;resize:none;field-sizing:content;display:block;min-height:0}.cf.todo{text-align:left;color:var(--c2);font-weight:600;cursor:pointer}.rip .ut{padding:5px 0;font-weight:600}.rip,.rh{display:contents}.rip dl{align-self:start}.rip-btns{grid-column:1/-1;justify-self:start;display:flex;gap:8px} /* colonne uguali in tutte le righe; le note prendono lo spazio che resta */
+.rip-act{display:flex;align-items:center;gap:4px;margin-left:-16px}.gs{font-size:18px;color:var(--text3)}.gs.cand{visibility:hidden}.gs.busy{animation:spin 1s linear infinite}.rip-del{color:var(--text3);padding:6px}.rip-del,.rip-ed{width:30px;height:30px;display:grid;place-items:center;padding:0}.rip-ed{color:var(--text3);border:0;background:none;cursor:pointer}.rip-ed .ms{font-size:18px}.rip-ed:hover,.rip-ed[aria-pressed=true]{color:var(--text)}.detail .cf:disabled{background:transparent;cursor:not-allowed;color:var(--text);opacity:1;-webkit-text-fill-color:var(--text)}.cf.todo:disabled{color:var(--c2);-webkit-text-fill-color:var(--c2)}.rip-ed.lk{cursor:not-allowed}.rip-ed.lk:hover{color:var(--text3)}.rip-del:hover{color:var(--red)}
+.rip-add,.rip-td{display:inline-flex;align-items:center;gap:4px;font:600 11px var(--body);text-transform:uppercase;letter-spacing:.08em;border:1px solid var(--t8);color:var(--t8);padding:4px 8px;transition:background .15s,color .15s}.rip-add:hover,.rip-td:hover{background:var(--t8);color:var(--t1)}.rip-btns .ms{font-size:14px}.rip-btns button:disabled{display:none} /* rettangolo come "Relazione", stretto intorno al testo */
+.rips:has(.cf:invalid) .rip-btns{display:none} /* nuova ripetizione solo quando tutte hanno la data (required) */.detail .cf{box-shadow:none} /* niente alone rosso di Firefox sulla data vuota */
+.detail .go a{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--t8);color:var(--t8);text-decoration:none;font-weight:600;padding:8px 14px;font-size:14px;white-space:nowrap;transition:background .15s,color .15s}
+.detail .go a:hover{background:var(--t8);color:var(--card)}
+.detail .go .ms{font-size:18px}
+.empty{padding:40px 16px;text-align:center;color:var(--text2)}
+
+/* statistiche */
+/* quadrante dei filtri: un istogramma piegato in cerchio, stesse regole delle colonne (.col): ombra = tutte le vie, colore = vie con gli altri filtri, non scelte = spente */
+.dial{display:block;margin:0 auto;width:180px}
+#adv .adv-grid>div:has(#dial){display:flex;flex-direction:column}#dial{flex:1;display:grid;place-items:center} /* quadrante al centro della scheda, alta quanto quella accanto */
+.dial g{cursor:pointer;outline:none}
+.dial .hit{fill:var(--k);fill-opacity:.2} /* area del clic: traccia tenue nella tinta della direzione */
+.dial .bar{fill:var(--k);transition:opacity .15s}
+.dial g.off .hit{fill:var(--t5)}.dial g.off .bar{opacity:.2} /* non scelte: traccia neutra, barra tenue */
+.dial g:hover .bar{filter:brightness(1.15)}
+.dial g:focus-visible .hit{stroke:var(--text);stroke-width:2}
+.dial text{font:11px var(--data);fill:var(--text3);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.dial g.off text{opacity:.5}.dial g.on text{font-weight:700}
+
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--card);font:12px var(--body);padding:4px 8px;opacity:0;transition:opacity .1s;z-index:30;white-space:nowrap}
+footer{color:var(--text3);font-size:12px;margin-top:24px}
+
+
+/* chevron con apertura di 90° e estremi dritti; ruota di 90° quando aperto (albero, fasce, filtri) */
+/* icone: Material Symbols Sharp, piene (FILL 1); il nome dell'icona è il testo (legatura) */
+.ms,.tree .ch::before,.gh .ch::before,.sortbox .ch::before,.adv-handle::after,.switch input::after{font-family:"Material Symbols Sharp";font-weight:400;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-feature-settings:"liga";font-variation-settings:"FILL" 1;-webkit-font-smoothing:antialiased}
+.tree .ch,.gh .ch{display:inline-grid;place-items:center;flex:none;width:18px;height:18px;font-size:0;color:var(--text2);transition:transform .15s ease}
+.gh .ch::before{content:"chevron_right";font-size:18px}.gh .ch{margin:0 8px 0 6px} /* chevron: 18px dal bordo (12 + 6), 14px dalla colonna del numero (8 + gap 6) */
+.tree .ch{color:var(--c);width:22px;height:22px;margin:-4px}
+.tree .ch::before{content:"chevron_right";font-size:20px}
+.tree .ch:empty::before{display:none}
+/* chevron dell'ordinamento al posto della freccia nativa: giù, su quando il menu è aperto */
+.sortbox .sel{position:relative;display:flex}.sortbox .ch{position:absolute;right:3px;top:50%;margin-top:-7px;width:14px;height:14px;display:grid;place-items:center;pointer-events:none;color:var(--text2);transform:rotate(90deg)}
+.sortbox .ch::before{content:"chevron_right";font-size:14px}.sortbox select.open+.ch{transform:rotate(-90deg)}
+.colh{display:inline-flex;align-items:baseline;gap:4px;padding:0;border:0;background:none;font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;cursor:pointer}.colh:hover{color:var(--text)}
+.colh i{font-style:normal;display:none}.colh.on{color:var(--red)}.colh.on i{display:inline} /* freccia solo sulla colonna ordinata: le altre restano allineate ai valori */
+#dir span{display:inline-block}#dir.down span{transform:rotate(180deg)} /* verso: freccia capovolta */
+@media (hover:hover){.tree .ch[data-chev]:hover::before{font-variation-settings:"FILL" 1,"wght" 700;-webkit-text-stroke:1.2px currentColor}} /* al passaggio il tratto si ispessisce */
+.tree [aria-expanded=true] .ch,.gh[aria-expanded=true] .ch{transform:rotate(90deg)}
+
+/* zone: albero nella barra laterale; filtri completi dentro la scheda "Cosa cerchi?" */
+/* barra laterale: rientro di 14px per livello, riga scelta evidenziata, genitori fissi */
+.tree button{position:relative;isolation:isolate;display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:0 8px 0 calc(14px + var(--d) * 14px);text-align:left;font-size:15px}
+.tree button:hover,.tree button.on{background:var(--sector)}.tree button.on,.tree button[style*="--d:0"]{font-weight:600}
+.tree .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tree .n{color:var(--text3);font-size:12px}
+.tree .z{opacity:.45}
+@media (min-width:901px){#side{position:fixed;top:var(--m);left:var(--m);width:360px}main{grid-column:2}} /* fisso: stesso margine in alto e a sinistra, non scorre con la pagina */
+.route .r-name{padding-left:12px} /* rientro della via sotto la parete, dentro la colonna e non nel margine: lascia il posto al segnalibro */
+.r-name .sub:empty{display:none} /* senza seconda riga la via resta centrata */
+.list>.grp:first-child .gh,.grp:has(>.gb.shut)+.grp>.gh,.gb>.grp:first-child>.gh{border-top:0} /* una sola linea tra due fasce: niente doppio spessore */
+/* mobile: la barra laterale (zone) diventa un pannello a schermo intero */
+@media (max-width:900px){
+  .app{grid-template-columns:1fr}
+  .app{padding:16px}.ask   #side{position:fixed;inset:0;height:auto;max-height:none;padding-bottom:90px;z-index:20;border:0;transform:translateY(100%);transition:transform .25s ease;visibility:hidden}
+  body.filters-open #side{transform:none;visibility:visible}
+  body.filters-open{overflow:hidden}
+  .show-btn{display:block;position:fixed;left:18px;right:18px;bottom:16px;z-index:21;background:var(--accent);color:var(--card);font-weight:600;padding:12px}
+  body:not(.filters-open) .show-btn{display:none}
+  .btn.filters-btn{display:inline-block;background:var(--accent);border-color:var(--accent);color:var(--card)}
+  main{padding:0 14px 40px}
+  .row{display:flex}.row>:not(.sorth){display:none} /* mobile: dell'intestazione resta solo l'ordinamento */
+  .route>summary{grid-template-columns:minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"name name name" "grade len len" "times tot esp";gap:6px 12px;padding:16px 14px}
+  .r-name{grid-area:name}.r-len{grid-area:len}.r-grade{grid-area:grade;align-items:flex-start}.r-times{grid-area:times}.r-tot{grid-area:tot}.esp{grid-area:esp}
+  .detail{gap:14px 24px;margin:0 14px}
+}
+.tree button.on,.tree button.path{box-shadow:inset 3px 0 0 var(--c,var(--ink))} /* riga scelta e i suoi genitori */
+.tree button.all{min-height:48px;border-bottom:1px solid var(--edge);font-weight:600}
+.tree .all .ch::before{display:block;content:"landscape";color:var(--text2)} /* "Tutto il Trentino": icona dei monti al posto del chevron */
+.tree button[aria-expanded=true]{position:sticky;top:calc(var(--d) * 44px);z-index:calc(10 - var(--d));background:var(--card)}
+.tree button[aria-expanded=true]:hover,.tree button[aria-expanded=true].on{background:var(--sector)} /* il genitore resta in cima mentre scorri i figli */
+/* linee orizzontali da 1px, molto chiare, solo attorno a un monte aperto: disegnate sopra le righe, non occupano spazio, quindi le righe non saltano all'apertura */
+.tree .tn:has(>button.l1[aria-expanded=true]){position:relative}
+.tree .tn:has(>button.l1[aria-expanded=true])::before,.tree .tn:has(>button.l1[aria-expanded=true])::after{content:"";position:absolute;inset:0 0 auto;height:1px;background:color-mix(in srgb,var(--edge) 60%,transparent);z-index:11;pointer-events:none}
+.tree .tn:has(>button.l1[aria-expanded=true])::after{inset:auto 0 0}
+.tree :is(.all,.tn:has(>button.l1[aria-expanded=true]))+.tn::before{display:none} /* una linea sola tra due blocchi vicini */
+
+.ask-top{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px var(--g);background:var(--ink);color:var(--card)} /* come "Filtri" con filtri attivi */
+.ask-top h1{margin:0;font:500 clamp(28px,3.6vw,48px)/1.05 "Space Grotesk",var(--head);letter-spacing:-.03em}
+.ask-top h1 .tok{line-height:1.25;font-weight:700}
+#askZ .tok{color:var(--zone-ink)}#askZ .tok:not(:hover,.open){background-color:transparent} /* zona scelta: fondo tenue solo al passaggio o col menu aperto */ /* evidenziatura bassa: la parola grande non usa l'interlinea della frase */
+.ask-top .btn{border-color:transparent;background:none;color:inherit;font-size:18px;padding:4px 10px}.srch{position:relative;display:flex;align-items:center}.srch>.ms{position:absolute;left:10px;font-size:22px;opacity:.6;pointer-events:none} /* lente a sinistra */#q{width:240px;font:inherit;font-size:17px;padding:8px 10px 8px 40px;background:color-mix(in srgb,currentColor 9%,transparent);color:inherit;border:1px solid transparent;border-radius:0;transition:background .15s,border-color .15s}#q:hover{background:color-mix(in srgb,currentColor 13%,transparent)}#q:focus{outline:0;background:color-mix(in srgb,currentColor 5%,transparent);border-color:color-mix(in srgb,currentColor 55%,transparent)}#q::placeholder{color:inherit;opacity:.55}
+#qres{position:absolute;right:0;top:calc(100% + 6px);width:460px;max-height:70vh;overflow:auto;z-index:30;background:var(--card);color:var(--text);border:1px solid var(--edge);box-shadow:0 8px 24px #2920133a;font:14px/1.4 var(--body)}
+#qres .sec{padding:8px 12px 3px;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--text3)}#qres .it{display:flex;gap:8px;align-items:baseline;padding:6px 12px;cursor:pointer}#qres .it.sel{background:var(--hl)}
+#qres .nm{font:500 14px var(--head)}#qres .m{margin-left:auto;color:var(--text3);font-size:12px;white-space:nowrap}#qres .p{color:var(--text3);font-size:12px}#qres mark{background:color-mix(in srgb,var(--c3) 30%,transparent);color:inherit}#qres .none{padding:12px;color:var(--text3)}
+.ask-top .btn:hover{background:var(--t8);border-color:transparent}
+.ask-main{grid-row:2;padding:18px var(--g) 20px;min-width:0}
+.ask-r{grid-column:2;grid-row:2;display:grid;grid-template-rows:1fr auto;border-left:1px solid var(--edge)}
+#reset2{flex:none;width:44px;background:var(--red);color:#fff;border:0;border-left:1px solid var(--edge);font-size:20px;cursor:pointer;transition:opacity .15s}#reset2:hover{opacity:.85}#reset2:focus-visible{outline:2px solid var(--accent);outline-offset:-4px}
+.ask-bar{display:flex;border-top:1px solid var(--edge)}.ask-bar .adv-handle{flex:1;min-width:0}
+.ask-r .ask-n{display:flex;flex-wrap:nowrap;white-space:nowrap;flex-direction:column;align-items:center;justify-content:center;gap:4px;align-self:center;padding:18px var(--g);font:500 14px var(--body);color:var(--text2)}
+.ask-n .nr{display:flex;align-items:baseline;gap:10px}.ask-n .nr b{font:700 44px/1 var(--head);letter-spacing:-.03em;color:var(--red)}.ask-n .u{display:flex;flex-direction:column;gap:2px;font:500 16px var(--body);color:var(--text2)}.ask-n .np{font:500 13px/1.25 var(--body);color:var(--text2)}.ask-n .np b{font:700 18px var(--head);letter-spacing:-.03em;color:var(--text);margin:0 2px}
+.adv-handle{display:flex;align-items:center;justify-content:space-between;gap:10px;height:44px;padding:0 var(--g);line-height:1;background:var(--sector);border:0;font:600 12px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--text);cursor:pointer;white-space:nowrap;transition:opacity .15s}
+.adv-handle:hover{background:var(--t4)}
+.adv-handle:has(i:not(:empty)){background:var(--ink);color:var(--card)}.adv-handle:has(i:not(:empty)):hover{background:var(--t8)} /* scuro solo con filtri attivi e pannello chiuso */
+.adv-handle[aria-expanded=true]{background:var(--sector);color:var(--text)}.adv-handle[aria-expanded=true]:hover{background:var(--t4)}
+.adv-handle i{display:none;min-width:16px;height:16px;padding:0 4px;background:var(--red);color:#fff;font:700 11px/16px var(--body);letter-spacing:0;text-align:center;font-style:normal}
+.adv-handle i:not(:empty){display:inline-block;margin-left:auto}
+.adv-handle::after{content:"add";flex:none;font-size:18px;margin-left:auto}
+.adv-handle:has(i:not(:empty))::after{margin-left:0}
+.adv-handle[aria-expanded=true]::after{content:"remove"}
+.adv-handle:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* filtri: pannello piatto a tutta larghezza; righe separate da filetti, colonne da filetti verticali */
+#adv{--g:20px;--gv:14px;grid-column:1/-1;border-top:1px solid var(--edge);background:var(--sector)} /* una sola misura per tutto il pannello: spazio tra le schede, margine interno, spazio tra i grafici; --gv = spazio verticale dentro le schede */
+/* grafici su pozzetti bianchi, tracce e colonne "tutte le vie" in --t5, colore solo per ciò che è selezionato */
+#adv .adv-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g);padding:var(--g)}
+#adv .adv-grid>div{background:var(--bg);border:1px solid var(--edge);padding:var(--gv) var(--g)}
+#adv #grades>.card{padding:0 var(--g)}#adv #grades>.card:first-child{padding-left:0}#adv #grades>.card:last-child{padding-right:0}
+#adv #grades>.card+.card{border-left:1px solid var(--edge)}
+#adv #nums{row-gap:var(--gv)}#adv #nums>.num:nth-child(odd){padding-right:var(--g)}#adv #nums>.num:nth-child(even){padding-left:var(--g);border-left:1px solid var(--edge)} /* separatore verticale come tra le scale dei gradi */
+#adv .adv-grid>div:has(#nums){grid-column:span 2;grid-row:span 2} /* numeri a sinistra; esposizione e giudizio uno sotto l'altro a destra */
+/* giudizio minimo: 5 stelle (esagoni forati, come .rate); clic = almeno N stelle, rosse fino alla scelta; al passaggio rosse fino al puntatore */
+#adv header:has(.stars){margin-bottom:0}#adv header:has(.stars)>b{flex:none}.stars{display:flex;margin:0 auto 0 8px;touch-action:none} /* nell'intestazione, subito dopo il titolo; touch-action: il drag non scorre la pagina */
+.stars button{width:27px;height:26px;padding:0;border:0;background:none;cursor:grab}.stars.drag,.stars.drag button{cursor:grabbing}
+.stars button::before{content:"";display:block;height:100%;background:var(--t6);-webkit-mask:var(--hex);mask:var(--hex);-webkit-mask-size:26px;mask-size:26px;background:linear-gradient(90deg,var(--red) var(--f,0%),var(--t6) 0)} /* --f = quanto della stella è rosso: 0, 50 % o 100 % */
+.stars{--hex:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath transform='rotate(15 12 12)' fill-rule='evenodd' d='M12 2l8.66 5v10L12 22l-8.66-5V7zM16 12a4 4 0 1 0-8 0a4 4 0 1 0 8 0z'/%3E%3C/svg%3E") center/contain no-repeat}
+.stars .plus{width:22px}.stars .plus::before{-webkit-mask:var(--plus);mask:var(--plus);-webkit-mask-size:auto 26px;mask-size:auto 26px} /* "+" = Stupenda, come in .rate.top */
+.stars{--plus:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 24'%3E%3Cpath d='M7 5h4v5h5v4h-5v5H7v-5H2v-4h5z'/%3E%3C/svg%3E") center no-repeat}
+.stars.top button::before{background:var(--k)} /* Stupenda: arcobaleno come .rate.top */
+.stars button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+@media(prefers-reduced-motion:no-preference){#adv:not([hidden]) .adv-grid{animation:advIn .2s ease}}
+@keyframes advIn{from{opacity:0;transform:translateY(-6px)}}
+@media(max-width:900px){
+  .ask{--g:16px;grid-template-columns:1fr}.ask-r{grid-column:1;grid-row:3;grid-template-rows:none;grid-template-columns:1fr auto;border-left:0;border-top:1px solid var(--edge)}.ask-r .ask-n{padding-block:16px}.ask-bar{border-top:0}.adv-handle{height:auto;padding:0 var(--g)}
+  #adv .adv-grid{grid-template-columns:1fr}
+  #adv .adv-grid>div:has(#nums){grid-column:auto;grid-row:auto}
+  #adv #grades{grid-template-columns:1fr}#adv #grades>.card{padding:var(--gv) 0}#adv #grades>.card:first-child{padding-top:0}#adv #grades>.card+.card{border-left:0;border-top:1px solid var(--edge)}
+}
+@media(min-width:901px){.side-head{display:none}} /* l'intestazione "Zone" serve solo su schermi piccoli, dove c'è il tasto di chiusura */
+#adv .grade.excluded .nm{color:var(--text2)}
+#adv .grade header .rng{margin-left:auto}
+/* intestazioni del pannello filtri: stessa riga per tutti, "titolo ···· valore [azzera]"; il valore sta sempre prima di uno slot fisso da 20px */
+.ripf{display:flex;flex-direction:column;align-items:flex-start;gap:12px}.ripf .con{width:0;min-width:100%} /* Amic3 sotto, a capo nella larghezza dei bottoni: non allargano la scheda */
+.seg{display:flex;flex:none;border:1px solid var(--ink)}.seg button{display:flex;align-items:baseline;gap:6px;padding:6px 14px;border:0;background:var(--card);color:var(--text2);font:600 11px var(--body);text-transform:uppercase;letter-spacing:.08em;cursor:pointer}
+.seg button b{font:700 16px var(--head);letter-spacing:0;text-transform:none}.seg button:hover{background:var(--hl)}.seg button[aria-pressed=true]{background:var(--ink);color:var(--card)}
+.con{display:flex;flex-wrap:wrap;gap:6px}.con button{padding:3px 10px;border:1px solid var(--edge);background:var(--card);color:var(--text2);font:600 13px var(--body);cursor:pointer}.con button:hover{border-color:var(--text3)}.con .z0:not([aria-pressed=true]){opacity:.45} /* nessuna via con gli altri filtri */
+.con i{font-style:normal;font-weight:400;color:var(--text3);margin-left:6px}.con button[aria-pressed=true]{background:var(--c5);border-color:var(--c5);color:var(--card)}.con button[aria-pressed=true] i{color:inherit;opacity:.8}
+#adv header{display:flex;align-items:center;gap:8px;min-height:22px;margin-bottom:8px}
+#adv header>b{flex:1;font:600 15px var(--head);color:var(--text)}
+#adv header .rng{color:var(--text3);font:12px var(--data)}
+#adv header.dirty .rng{color:var(--text);font-weight:600}
+#adv header .link{width:20px;height:20px;flex:none;display:none;place-items:center;color:var(--text3)}
+#adv header.dirty .link{display:inline-grid;transition:background .15s,color .15s}#adv header .link:hover{background:color-mix(in srgb,currentColor 8%,transparent);color:var(--text)}
+.grade.excluded .rng{display:none}
+.num .dual{margin:2px -9px 0} /* i pollici stanno sui bordi tra le colonne */
+.num .axis{position:relative;height:20px}
+.num .axis span{position:absolute;transform:translateX(-50%);padding-top:4px}
+.num{display:flex;flex-direction:column}.num .hist{height:auto;min-height:40px;flex:1}
+#adv .adv-grid>div:has(#nums){display:flex;flex-direction:column}#adv #nums{flex:1;grid-template-rows:1fr 1fr} /* i quattro grafici si dividono l'altezza della scheda */
+#adv .adv-grid>.ripr{grid-column:1/-1;display:flex;gap:var(--g);background:none;border:0;padding:0}#adv .ripr>div{background:var(--bg);border:1px solid var(--edge);padding:var(--gv) var(--g)}#adv .ripr>div:first-child{flex:none}#adv .ripr>div:first-child>header{width:0;min-width:100%}#adv .ripr>div:first-child .rng{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.seg button{display:grid}.seg button>span{grid-area:1/1;display:flex;align-items:baseline;justify-content:center;gap:6px}.seg .z{visibility:hidden} /* larghezza fissa: l'etichetta ("nuove con …") si accorcia con …; ogni bottone è largo come con 3 cifre (copia nascosta .z), il conteggio vero è centrato */ /* Ripetizioni larga quanto i bottoni; la linea del tempo prende il resto */
+#adv .ripr>div:has(#tl){flex:1;min-width:0;display:flex;flex-direction:column}#tl{flex:1}#tl .hist{min-height:60px}#tl .axis{height:32px}#tl .axis .yr{top:13px;color:var(--text2)}#tl .axis .ms{font-size:15px;font-style:normal} /* linea del tempo alta quanto la scheda Ripetizioni; asse su due righe: stagione, poi anno */
+#login{display:none}.lock main{display:flex;flex-direction:column;min-height:calc(100vh - 2*var(--m))}#loginBtn{font:700 24px var(--head);padding:8px 24px}#loginF{display:flex;flex-direction:column;gap:8px;width:260px}#loginF input{font:16px var(--body);padding:8px 10px;border:1px solid var(--edge);border-radius:0;background:var(--card);color:var(--text)}#loginF input:focus{outline:2px solid var(--accent);outline-offset:-1px}#loginF .pw{position:relative;display:flex}#loginF .pw input{flex:1;min-width:0;padding-right:40px}#pwT{position:absolute;right:4px;top:50%;translate:0 -50%;padding:4px;border:0;background:none;font-size:20px;color:var(--text3);cursor:pointer}#pwT:hover{color:var(--text)}#loginE{margin:0;color:var(--red);font-size:13px}#loginE:empty{display:none} /* errore di accesso, sotto i campi */ /* occhio: mostra o nasconde la password */ /* nome e chiave (password: il browser la può ricordare) */.lock #login{display:grid;place-items:center;flex:1;transform:translateX(calc(-1 * (360px + var(--m)) / 2))} /* senza accesso: il tasto al centro dello spazio sotto i crediti */.lock #ghTsv{display:none}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside id="side" aria-label="Zone">
+    <div class="side-head"><b>Zone</b><div><button class="btn filters-btn" data-close aria-label="Chiudi zone">✕</button></div></div>
+    <nav class="tree" id="tree" aria-label="Zone"><button class="all on" style="--d:0"><span class="ch"></span><span class="nm">Tutto il Trentino</span></button></nav>
+  </aside>
+  <button class="show-btn" data-close id="showBtn"></button>
+
+  <main>
+    <section class="ask" aria-label="Ricerca guidata">
+      <header class="ask-top">
+        <h1 id="askZ">Domani si scala nella Valle Incantata?</h1>
+        <div class="tools">
+          <div class="srch"><span class="ms" aria-hidden="true">search</span><input id="q" type="search" placeholder="Cerca vie e zone" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="qres" aria-label="Cerca vie e zone"><div id="qres" role="listbox" hidden></div></div>
+          <button class="btn filters-btn" id="openBtn">Zone</button>
+        </div>
+      </header>
+      <div class="ask-main"><div id="ask"></div></div>
+      <aside class="ask-r"><span class="ask-n" id="askN"></span>
+        <div class="ask-bar"><button class="adv-handle" id="advT" aria-expanded="false" aria-controls="adv">Filtri <i id="advN"></i></button><button class="ms" id="reset2" hidden title="Azzera tutto" aria-label="Azzera tutto">restart_alt</button></div></aside>
+      <div id="adv" hidden>
+        <div class="adv-grid">
+          <div style="grid-column:1/-1"><div id="grades"></div></div>
+          <div><div class="card" id="nums" style="--c:var(--c3)"></div></div>
+          <div><header><b>Esposizione</b><span class="rng" id="rng-exp"></span><button class="link ms" data-clear="exp" data-tip="Azzera" aria-label="Azzera">restart_alt</button></header><div id="dial"></div></div>
+          <div><header><b>Giudizio</b><div class="stars" id="giud" role="group" aria-label="Giudizio minimo"><button data-giud="1" style="--k:var(--c1)" aria-label="Almeno 1 stella"></button><button data-giud="2" style="--k:var(--c2)" aria-label="Almeno 2 stelle"></button><button data-giud="3" style="--k:var(--c3)" aria-label="Almeno 3 stelle"></button><button data-giud="4" style="--k:var(--c4)" aria-label="Almeno 4 stelle"></button><button data-giud="5" style="--k:var(--c5)" aria-label="5 stelle"></button><button data-giud="5.5" class="plus" style="--k:var(--c6)" aria-label="Stupenda"></button></div><span class="rng" id="rng-giud"></span><button class="link ms" data-clear="giud" data-tip="Azzera" aria-label="Azzera">restart_alt</button></header></div>
+          <div class="ripr"><div><header><b>Ripetizioni</b><span class="rng" id="rng-fatte"></span><button class="link ms" data-clear="fatte+con" data-tip="Azzera" aria-label="Azzera">restart_alt</button></header>
+            <div class="ripf"><div class="seg" id="fatte" role="group" aria-label="Ripetizioni"></div><div class="con" id="con" role="group" aria-label="Persone"></div></div></div>
+          <div><div class="num" id="tl" style="--c:var(--c5)"></div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-vie">
+      <div class="list-head">
+        <div class="toolbar">
+          <div class="chips" id="chips"></div>
+        </div>
+        <div class="row"><span class="sorth"><button class="btn" id="all"><span class="ms"></span></button><label for="grp">Raggruppa per:</label>
+          <span class="sortbox"><span class="sel"><select id="grp"><option value="0" data-d="0">Monti</option><option value="1" data-d="1">Gruppi</option><option value="2" data-d="2">Sottogruppi</option><option value="3" data-d="3">Pareti</option><option value="4" data-d="4">Settori</option><option value="5">Grado</option><option value="6">Sviluppo</option><option value="7">Ore</option><option value="8">Esposizione</option><option value="9">Avvicinamento</option><option value="10">Quota partenza</option><option value="11">Giudizio</option></select><span class="ch" aria-hidden="true"></span></span></span>
+          <label for="sort">Ordina per:</label>
+          <span class="sortbox"><span class="sel"><select id="sort">
+            <option value="nome">Nome</option><option value="vie">Numero di vie</option><option value="grado">Grado</option><option value="len">Sviluppo</option>
+            <option value="tot">Ore</option><option value="avv">Avvicinamento</option><option value="quota">Quota partenza</option><option value="giud">Giudizio</option><option value="esp">Esposizione</option>
+          </select><span class="ch" aria-hidden="true"></span></span>
+          <button class="btn" id="dir" aria-label="Inverti ordine"><span>↑</span></button></span></span>
+          <span data-col="r-grade"><button class="colh" data-sort="grado">Grado<i></i></button></span><span data-col="r-len"><button class="colh" data-sort="len">Sviluppo<i></i></button></span><span data-col="r-tot"><button class="colh" data-sort="tot">Ore<i></i></button></span>
+          <span class="day-h" aria-hidden="true"><span class="leg"><span><i class="s-a"></i>avv.</span><span><i class="s-v"></i>via</span><span><i class="s-d"></i>disc.</span><span class="sun-l" id="sunL"></span></span></span>
+          <span data-col="esp"><button class="colh" data-sort="esp">Espos.<i></i></button></span></div>
+      </div>
+      <div class="list">
+        <div id="list"></div>
+      </div>
+    </section>
+
+
+    <footer>Relazioni originali: <a href="https://www.sassbaloss.com" target="_blank" rel="noopener">sassbaloss.com</a>. I filtri sono salvati nell'indirizzo della pagina: copia il link per condividerli.</footer>
+    <div id="login"><form id="loginF"><input name="u" placeholder="Nome" autocomplete="username" aria-label="Nome" required><div class="pw"><input name="k" type="password" placeholder="Password" autocomplete="current-password" aria-label="Password" required><button type="button" class="ms" id="pwT" aria-label="Mostra password" aria-pressed="false">visibility</button></div><p id="loginE" role="alert"></p><button class="btn" id="loginBtn">Accedi</button></form></div>
+  </main>
+</div>
+<div id="tip" role="tooltip"></div>
+
+<div class="menu" id="menu" popover></div>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+const fmt = n => n.toLocaleString("it-IT");
+const toks = s => s.split(",").map(t => t.trim()).filter(Boolean);
+// minuti → "40'", "4h", "4h 05'"
+const hm = (m, z) => { if (isNaN(m)) return "—"; m = Math.round(m); const h = Math.floor(m / 60), r = m % 60; // z: minuti sempre, anche 00' (totali in colonna)
+  return h ? `${h}h` + (r || z ? ` ${String(r).padStart(2, "0")}'` : "") : `${r}'`; };
+// barra della giornata su 0–W: tratti di avvicinamento, via e discesa (0 o undefined = niente), linea della luce
+const dayBar = (vs, W, tip) => `<span class="day" style="--light:${(LIGHT / W * 100).toFixed(2)}%" data-tip="${tip}">${
+  vs.map((v, i) => v ? `<i class="${["s-a", "s-v", "s-d"][i]}" style="width:${(v / W * 100).toFixed(2)}%"></i>` : "").join("")}</span>`;
+const dayTip = (a, v, d, est, med) => `Avvicinamento ${hm(a ?? NaN)} · Via ${hm(v ?? NaN)}${est ? " (stimata)" : ""} · Discesa ${hm(d ?? NaN)}${med ? " (mediane)" : ""}`; // tooltip della barra della giornata: righe e mediane di parete
+
+/* ---------- dimensioni filtrabili a intervallo ---------- */
+// gradi: l'indice nella lista è la difficoltà
+const ROM = "II III IV V VI VII VIII IX X".split(" "); // da II: nei dati non ci sono vie di I grado
+const GRADES = {
+  uiaa: {name: "Alpinistiche",        labels: ROM.flatMap(r => [r + "-", r, r + "+"])},
+  fr:   {name: "Sportive",    labels: [4,5,6,7,8].flatMap(n => ["a","a+","b","b+","c","c+"].map(l => n + l))},
+  art:  {name: "Artificiali", labels: ["libera","A0","A1","A2","A3","A4"]}, // "libera" = via senza artificiale
+};
+// numeri: passi scelti a mano; il primo vale "da zero" (include ogni valore minore) e l'ultimo è aperto ("1000 m+" = da lì in su), così gli estremi dei dati non allungano la scala
+const NUMS = {
+  len:   {name: "Sviluppo",       u: "m", r: 10, field: "Sviluppo",   steps: [0,50,100,150,200,250,300,350,400,500,1000],          f: v => fmt(v) + " m"},
+  tot:   {name: "Ore",                r: 5,                          steps: [0,120,180,240,300,360,480,600,720],                   f: hm}, // avvicinamento + via + discesa, calcolata in prep; 180, 300, 480 servono alle parole della frase (TIMES)
+  avv:   {name: "Avvicinamento", r: 5,  field: "Min. avvicinamento", steps: [0,10,15,20,30,45,60,90,120],                      f: hm},
+  quota: {name: "Quota partenza", u: "m", r: 10, field: "Quota partenza", steps: [50,150,250,500,1000,1500,2000],        f: v => fmt(v) + " m"},
+  // stagione dell'ultima ripetizione: passi = stagioni (anno × 4 + stagione), dal caricamento; valore = stagione con la frazione del giorno (seaF), slider continuo come gli altri.
+  // La prima colonna è "Mai" (stagione fittizia prima della prima): le vie mai ripetute, troppe per la scala, debordano (.over); valgono il bordo sinistro, così le prende solo il pollice a 0
+  rip:   {name: "Ultima ripetizione", r: 1e-4, steps: [], f: String, snap: true},
+};
+for (const d of Object.values(NUMS)) d.labels = d.steps.map((v, i) => d.f(v) + (i === d.steps.length - 1 ? "+" : ""));
+const DIMS = {...GRADES, ...NUMS};
+const SELECTS = ["Monti", "Gruppo", "Sottogruppo", "Parete", "Settore"];
+const RANK = ["Stupenda","Ottima","Molto bella","Bella","Buona","Discreta","Sufficiente","Scarsa"];
+const PTS = [11, 10, 9, 8, 6, 4, 2, 1]; // punti per ogni voce di RANK, per la media di una parete
+const STARS = [5.5, 5, 4.5, 4, 3, 2, 1, .5]; // stelle per ogni voce di RANK (.5 = mezza)
+const rate = r => r.rank < 0 ? "" : `<span class="rate${STARS[r.rank] > 5 ? " top" : ""}" style="--r:${STARS[r.rank]}" role="img" aria-label="${esc(r.Giudizio)}" title="${esc(r.Giudizio)}"></span>`;
+const DIRS = ["Nord","Nord-Est","Est","Sud-Est","Sud","Sud-Ovest","Ovest","Nord-Ovest"];
+const DIR_SHORT = ["N","NE","E","SE","S","SO","O","NO"];
+const SUN = [0, 1, 2, 3, 4, 3, 2, 1]; // colore per sole di ogni direzione: --e0 nord … --e4 sud
+// settore di corona circolare per la direzione i (0 = nord), da r0 a r.
+// I lati stanno a distanza h dal confine tra due direzioni: lo spazio tra due settori è largo 2h a ogni raggio.
+// rho = raggio degli angoli: ogni angolo è un arco tangente al lato e all'arco (interno o esterno).
+const pt = (a, r) => [(r * Math.sin(a)).toFixed(1), (-r * Math.cos(a)).toFixed(1)];
+const wedge = (i, r, r0, h = 3, rho = 0) => {
+  rho = Math.max(0, Math.min(rho, (r - r0) / 2 - .01)); // un settore corto ha angoli più piccoli
+  const corners = (b, s) => { // lato sul confine b; s = +1 se il settore sta verso angoli crescenti, -1 altrimenti
+    const u = [Math.sin(b), -Math.cos(b)], n = [s * Math.cos(b), s * Math.sin(b)];
+    const at = (Rc, Ra) => { // centro dell'arco d'angolo a distanza Rc dal centro e h+rho dal confine
+      const t = Math.sqrt(Rc * Rc - (h + rho) ** 2), c = u.map((v, k) => t * v + (h + rho) * n[k]);
+      return [u.map((v, k) => t * v + h * n[k]), c.map(v => v * Ra / Rc)]; // [punto sul lato, punto sull'arco]
+    };
+    return {in: at(r0 + rho, r0), out: at(r - rho, r)};
+  };
+  const A = corners((i * 45 - 22.5) * Math.PI / 180, 1), B = corners((i * 45 + 22.5) * Math.PI / 180, -1);
+  const f = p => p.map(v => v.toFixed(1)).join(" "), k = `A${rho} ${rho} 0 0 1 `;
+  return `M${f(A.in[0])}L${f(A.out[0])}${k}${f(A.out[1])}A${r} ${r} 0 0 1 ${f(B.out[1])}${k}${f(B.out[0])}` +
+    `L${f(B.in[0])}${k}${f(B.in[1])}A${r0} ${r0} 0 0 0 ${f(A.in[1])}${k}${f(A.in[0])}Z`;
+};
+// disco delle esposizioni, come nella lista: un settore di 45° per direzione, colorato per sole (indice in DIRS → --e0 nord … --e4 sud)
+// w (facoltativo) = vie per direzione: l'opacità dello spicchio va da 0 (0 vie) a 1 (il massimo)
+const disc = (e, w) => { const mx = w ? Math.max(...Object.values(w)) : 1; return `<svg class="mini" viewBox="-10 -10 20 20" data-tip="${esc(w ? e.map(d => `${d}: ${w[d]}`).join(", ") : e.join(", "))}" role="img" aria-label="Esposizione ${esc(e.join(", "))}"><circle class="disc" r="8"/>${
+  e.map(d => DIRS.indexOf(d)).filter(i => i >= 0).map(i => // spicchio di 45° dal centro al bordo del disco (r = 8)
+    `<path style="--k:var(--e${SUN[i]})${w ? `;opacity:${(w[DIRS[i]] / mx).toFixed(2)}` : ""}" d="M0 0L${pt((i - .5) * Math.PI / 4, 8)}A8 8 0 0 1 ${pt((i + .5) * Math.PI / 4, 8)}Z"/>`).join("")}</svg>`; };
+// etichetta del giudizio minimo: la voce più bassa di RANK che passa ("≥ Bella"); da Scarsa in su = tutte le vie con giudizio
+const giudLab = () => "≥ " + (RANK[STARS.findLastIndex(s => s >= S.giud)] ?? "—");
+const GV = [...new Set(STARS)].sort((a, b) => a - b); // valori del filtro: le stelle dei dati → .5 1 2 3 4 4.5 5 5.5 (Stupenda = il "+")
+
+const S = {};
+const ALL = {}; // conteggi originali per scala e grado, su tutte le vie (e per passo, nei filtri numerici)
+const SICO = ["local_florist", "sunny", "temp_preferences_eco", "snowflake"], SCOL = ["--c6", "--c3", "--c2", "--c5"]; // icone delle stagioni sull'asse della linea del tempo e i loro colori (viola, giallo, arancio, blu), stesso ordine di SEAS
+const SEAS = ["primavera", "estate", "autunno", "inverno"]; // stagioni dell'anno, per i tooltip: inverno '24 = dicembre 2024 – febbraio 2025
+const seaOf = d => { const m = /^(\d{4})-(\d\d)/.exec(d || ""); return m ? Math.floor((m[1] * 12 + +m[2] - 3) / 3) : undefined; }; // data AAAA-MM-GG → anno × 4 + stagione (da marzo)
+const ripLab = i => { const s = NUMS.rip.steps[i]; return i ? `${SEAS[s % 4]} '${String(Math.floor(s / 4)).slice(2)}` : "mai"; }; // etichetta della colonna i della linea del tempo
+const seaF = d => { const m = /^(\d{4})-(\d\d)-?(\d\d)?/.exec(d || ""); if (!m) return; const dim = new Date(+m[1], +m[2], 0).getDate(); return (m[1] * 12 + +m[2] - 3 + ((m[3] || 1) - 1) / dim) / 3; }; // come seaOf, con la frazione del giorno: Math.floor(seaF(d)) === seaOf(d)
+const ripDate = p => { const n = 3 * (NUMS.rip.steps[0] + p) + 2, Y = Math.floor(n / 12), m = Math.floor(n) - 12 * Y, dim = new Date(Y, m + 1, 0).getDate(); // posizione dello slider → data (inverso di seaF)
+  return new Date(Y, m, 1 + Math.min(dim - 1, Math.floor(n % 1 * dim))).toLocaleDateString("it", {day: "numeric", month: "short", year: "2-digit"}); };
+const ripAt = (p, hi) => !p ? "mai" : hi && p === last("rip") ? "oggi" : p <= 1 ? (hi ? "mai" : ripDate(1)) : ripDate(p); // etichetta di un pollice della linea del tempo (hi = destro); dentro "Mai" il sinistro vale l'inizio della prima stagione
+const ripH = r => ripY(r) ?? NUMS.rip.steps[0]; // valore di filtro e istogramma: le vie mai ripetute nella colonna "Mai"
+const binOf = (k, v) => NUMS[k].steps.findLastIndex(x => v >= x); // colonna di un valore: da un passo al successivo, l'ultima è aperta
+const open = new Set();
+let rows = [];
+
+const mc = m => { MONTI ??= Object.keys(tally(rows, r => r.Monti)).sort((x, y) => x.localeCompare(y, "it")); return `var(--c${MONTI.indexOf(m) % 6 + 1})`; };
+let MONTI;
+const last = k => NUMS[k] ? NUMS[k].steps.length : DIMS[k].labels.length - 1; // filtri numerici: i pollici stanno sui bordi tra le colonne, n colonne = n + 1 posizioni (l'ultima è "senza limite")
+const active = k => S.range[k][0] > 0 || S.range[k][1] < last(k);
+const scaleOf = g => Object.keys(GRADES).find(k => GRADES[k].labels.includes(g));
+// grado massimo della via in una scala; senza artificiale = "libera" (indice 0), così A0–A4 = almeno un grado artificiale
+// livello comune dei gradi, dalla tabella di conversione francese ↔ UIAA (4a = IV, 6a = VI+, 7a = VIII+, 8b = X …; i gradi che mancano a metà):
+// UIAA e francese intercalati, a pari livello prima UIAA (+0,01 al francese); l'artificiale dopo tutti (100 + indice)
+const LV = {uiaa: [1.67, 2, 2.33, 2.67, 3, 3.33, 3.67, 4, 5, 5.5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 19, 21, 23, 24, 25],
+  fr: [4, 4.5, 5, 5.5, 6, 6.5, 7, 7.5, 8, 8.5, 9, 9.5, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27].map(v => v + .01)};
+const lev = (k, i) => k === "art" ? 100 + i : LV[k][i];
+const maxOf = (r, k) => r.tok[k].length ? Math.max(...r.tok[k]) : k === "art" ? 0 : undefined;
+
+// slider numerici continui: posizione p (0 … n tacche, n = "senza limite") → valore, lineare tra due tacche e arrotondato a NUMS[k].r;
+// tra l'ultima tacca e "senza limite" il passo è quello dell'ultimo intervallo
+const valAt = (k, p) => { const st = NUMS[k].steps, i = Math.min(Math.floor(p), st.length - 2), r = NUMS[k].r || 1;
+  return Math.round((st[i] + (p - i) * (st[i + 1] - st[i])) / r) * r; };
+function inRange(r, k) {
+  const [a, b] = S.range[k];
+  // il grado massimo della via nella scala deve stare nell'intervallo: un grado nell'intervallo e nessuno sopra.
+  // via senza gradi UIAA o francesi: quello slider non la tocca (così filtrare UIAA lascia le vie francesi, e viceversa).
+  // via senza artificiale: vale "libera", passa solo se l'intervallo parte da "libera".
+  if (GRADES[k]) { const m = maxOf(r, k); return m === undefined || (m >= a && m <= b); }
+  const v = r.h[k], st = NUMS[k].steps, ok = v => (a === 0 || v >= valAt(k, a)) && (b === st.length || v <= valAt(k, b)); // valore degli istogrammi: con la quota ereditata; estremi inclusi; l'ultima posizione è aperta
+  if (NUMS[k].snap) { const f = frY(r); if (f !== undefined && ok(f)) return true; } // linea del tempo: passa anche con l'ultima ripetizione degli amici nell'intervallo (la pila sopra le colonne)
+  return v === undefined || ok(v);
+}
+function rangeLabel(k, [a, b] = S.range[k]) {
+  const L = DIMS[k].labels;
+  if (NUMS[k]?.snap) { const A = ripAt(a), B = ripAt(b, true); return a === 0 && b === last(k) ? "tutte" : A === B ? A : `${A} – ${B}`; } // linea del tempo: dalla data alla data
+  if (NUMS[k]) { // ultimo passo aperto: "1000 m+" = da lì in su
+    const raw = p => NUMS[k].f(valAt(k, p)), n = last(k);
+    if (a === 0 && b === n) return "tutti";
+    return b === n ? "≥ " + raw(a) : `${raw(a)} – ${raw(b)}`;
+  }
+  if (a === 0 && b === last(k)) return "tutti";
+  if (a === b) return L[a];
+  if (b === last(k)) return "≥ " + L[a];
+  if (a === 0) return "≤ " + L[b];
+  return `${L[a]} › ${L[b]}`;
+}
+
+function prep(r, i) {
+  r.id = i;
+  const gs = toks(r["G. libera"]).map(t => { const k = scaleOf(t); return k && [k, GRADES[k].labels.indexOf(t)]; }), gl = gs.filter(Boolean); // [scala, indice] per ogni grado in libera
+  r.g0 = gs[0]; // primo grado della lista, se ha una scala: grado della parete
+  r.tok = {uiaa: [], fr: [], art: []}; // indici dei gradi in libera, per scala, senza doppioni
+  for (const [k, i] of gl) if (!r.tok[k].includes(i)) r.tok[k].push(i);
+  const num = f => { const v = parseFloat(r[f]); return isNaN(v) ? undefined : v; };
+  r.n = {dur: num("Min. via")}; // la durata della sola via resta nei dati, non è un filtro
+  for (const k in NUMS) r.n[k] = num(NUMS[k].field);
+  r.n.rip = ripY(r);
+  // durata mancante: stima 0,6 min per metro di sviluppo + 60 min, arrotondata a 30 min. Vale per lista, filtro, ordine e statistiche.
+  r.durEst = r.n.dur === undefined && r.n.len !== undefined;
+  if (r.durEst) r.n.dur = Math.round((0.6 * r.n.len + 60) / 30) * 30;
+  // giornata = avvicinamento + via + discesa; un tempo mancante vale 0, la via può essere stimata
+  if (r.n.dur !== undefined) r.n.tot = r.n.dur + (r.n.avv || 0) + (+r["Min. discesa"] || 0);
+  // per ordinare: [0 se il primo grado è in libera, 1 se è artificiale (sempre in fondo), poi ogni grado nell'ordine della lista come livello comune (lev)];
+  // il primo grado decide, gli altri disambiguano. Senza gradi undefined
+  r.diff = gl.length ? [+(gl[0][0] === "art"), ...gl.map(([k, i]) => lev(k, i))] : undefined;
+  r.exp = r.Esposizione ? r.Esposizione.split(",").map(s => s.trim()) : [];
+  r.rank = RANK.indexOf(r.Giudizio);
+}
+
+// la via passa tutti i filtri tranne `skip`. Slider a fondo scala = inattivo.
+// Gradi: grado massimo della scala nell'intervallo; vie senza gradi UIAA o francesi passano quello slider, vie senza artificiale valgono "libera", il primo grado Artificiale.
+// Tipo = scale accese (S.off = spente): con qualche scala spenta passa solo una via con almeno un grado in una scala accesa; lo slider di una scala spenta non conta.
+// Numeri: valore degli istogrammi (r.h, quota ereditata); una via senza il dato passa sempre, come per i gradi (la linea del tempo ha sempre un valore: "Mai").
+function ok(r, skip) {
+  for (const k in GRADES) if (k !== skip && !S.off.has(k) && active(k) && !inRange(r, k)) return false;
+  if (S.off.size && !Object.keys(GRADES).some(k => !S.off.has(k) && r.tok[k].length)) return false;
+  for (const k in NUMS) if (k !== skip && active(k) && !inRange(r, k)) return false;
+  if (skip !== "exp" && S.exp.size && !r.exp.some(d => S.exp.has(d))) return false; // almeno una delle esposizioni scelte
+  if (S.giud && !(r.rank >= 0 && STARS[r.rank] >= S.giud)) return false; // giudizio minimo in stelle; una via senza giudizio non passa
+  if (skip !== "fatte" && S.fatte && !(S.fatte === "sv" ? todo(r) : done(r) === (S.fatte === "si"))) return false; // ripetute, nuove o da fare!
+  if (skip !== "con" && S.con.size && !r.rip.some(p => who(p).some(n => S.con.has(canon(n))))) return false; // riga con almeno una delle persone scelte (con "Nuove": non ancora fatta da me)
+  // un livello di zona ignora sé stesso e quelli sotto: il menu di Monti mostra tutti i monti anche con un gruppo scelto (navigazione libera)
+  const si = SELECTS.indexOf(skip);
+  return SELECTS.every((f, j) => (si >= 0 && j >= si) || !S.sel[f] || r[f] === S.sel[f]);
+}
+const pick = skip => rows.filter(r => ok(r, skip));
+// valori degli istogrammi e dei filtri (r.h): come r.n, ma una via senza quota prende la mediana della sua parete,
+// se no del sottogruppo, del gruppo, dei monti (solo vie con quota propria). Lista e ordine restano su r.n.
+function inherit() {
+  const path = (r, j) => SELECTS.slice(0, j + 1).map(f => r[f]).join("›"), Q = {};
+  for (const r of rows) if (r.n.quota !== undefined) for (let j = 0; j < 4; j++) if (r[SELECTS[j]]) (Q[path(r, j)] ??= []).push(r.n.quota);
+  for (const r of rows) {
+    r.h = {...r.n};
+    for (let j = 3; r.h.quota === undefined && j >= 0; j--) if (r[SELECTS[j]] && Q[path(r, j)]) r.h.quota = med(Q[path(r, j)]);
+  }
+}
+const tally = (rs, fn) => { const m = {}; for (const r of rs) for (const v of [].concat(fn(r))) if (v !== "" && v !== undefined) m[v] = (m[v] || 0) + 1; return m; };
+const vals = (rs, k) => rs.map(r => r.n[k]).filter(v => v !== undefined);
+const sum = a => a.reduce((x, y) => x + y, 0);
+const med = a => { if (!a.length) return NaN; const b = [...a].sort((x, y) => x - y), h = b.length >> 1; return b.length % 2 ? b[h] : (b[h - 1] + b[h]) / 2; };
+
+/* ---------- stato nell'URL ---------- */
+const GRP = ["monti", "gruppi", "sottogruppi", "pareti", "settori", "grado", "sviluppo", "ore", "esposizione", "avvicinamento", "quota", "giudizio"]; // raggruppa per: livello di SELECTS (0–4) o valore della via (5–11), nell'URL come ?per=
+function defaults() {
+  Object.assign(S, {range: {}, sel: Object.fromEntries(SELECTS.map(f => [f, ""])), exp: new Set(), giud: 0, fatte: "", con: new Set(), sort: "nome", dir: 1, grp: 3, off: new Set()});
+  for (const k in DIMS) S.range[k] = [0, last(k)];
+}
+function toQS() {
+  const p = new URLSearchParams();
+  if (S.off.size) p.set("off", [...S.off].join(","));
+  for (const k in DIMS) if (active(k)) p.set(k, S.range[k].join("-"));
+  for (const f of SELECTS) if (S.sel[f]) p.set(f.toLowerCase(), S.sel[f]);
+  if (S.exp.size) p.set("exp", [...S.exp].join(","));
+  if (S.giud) p.set("giud", S.giud);
+  if (S.fatte) p.set("fatte", S.fatte);
+  if (S.con.size) p.set("con", [...S.con].join(","));
+  if (S.sort !== "nome" || S.dir < 0) p.set("sort", (S.dir < 0 ? "-" : "") + S.sort);
+  if (S.grp !== 3) p.set("per", GRP[S.grp]);
+  return p.toString();
+}
+function fromQS() {
+  defaults();
+  const p = new URLSearchParams(location.search);
+  for (const k in DIMS) {
+    const v = (p.get(k) || "").split("-").map(Number);
+    if (v.length === 2 && v.every(x => (NUMS[k] ? Number.isFinite(x) : Number.isInteger(x)) && x >= 0 && x <= last(k)) && (NUMS[k] ? v[0] < v[1] : v[0] <= v[1])) S.range[k] = v;
+  }
+  for (const f of SELECTS) S.sel[f] = p.get(f.toLowerCase()) || "";
+  S.exp = new Set((p.get("exp") || "").split(",").filter(d => DIRS.includes(d)));
+  const g = +p.get("giud"); if (GV.includes(g)) S.giud = g;
+  if (p.get("fatte") in FATTE) S.fatte = p.get("fatte");
+  S.con = new Set((p.get("con") || "").split(",").filter(Boolean));
+  const t = p.get("tipo") || ""; // link vecchi: ?tipo=uiaa = solo quella scala accesa
+  S.off = new Set(Object.hasOwn(GRADES, t) ? Object.keys(GRADES).filter(k => k !== t) : (p.get("off") || "").split(",").filter(k => Object.hasOwn(GRADES, k)));
+  const s = p.get("sort") || "nome";
+  S.dir = s.startsWith("-") ? -1 : 1;
+  S.sort = SORTS[s.replace(/^-/, "")] ? s.replace(/^-/, "") : "nome";
+  if (GRP.includes(p.get("per"))) S.grp = GRP.indexOf(p.get("per"));
+}
+// ogni azione aggiunge un passo alla cronologia; un drag o una digitazione continua ne aggiunge uno solo
+let lastKey = "", lastT = 0;
+function commit(key = "") {
+  const qs = toQS();
+  if (qs === location.search.slice(1)) return;
+  const now = Date.now(), merge = key && key === lastKey && now - lastT < 1500;
+  history[merge ? "replaceState" : "pushState"](null, "", qs ? "?" + qs : location.pathname);
+  lastKey = key; lastT = now;
+}
+function update(key) { render(); commit(key); }
+
+/* ---------- parti statiche della sidebar, costruite una volta (così il drag non si interrompe) ---------- */
+// coda dell'intestazione e corpo di ogni grafico: intervallo, azzera, istogramma, asse, doppio slider
+const tail = k => `<span class="rng" id="rng-${k}"></span><button class="link ms" data-clear="${k}" data-tip="Azzera" aria-label="Azzera">restart_alt</button></header>`;
+const chart = (k, n) => `<div class="hist" id="hist-${k}"></div><div class="axis" id="axis-${k}"></div>${dual(k, n)}`;
+const STEP = .02; // passo degli slider numerici, in tacche: quasi continuo
+const dual = (k, n) => { const st = NUMS[k] ? ` step="${STEP}"` : "";
+  return `<div class="dual"><div class="track"><div class="fill" id="fill-${k}"></div></div>
+  <input type="range" min="0" max="${n - 1}"${st} data-k="${k}" data-i="0" aria-label="${DIMS[k].name}: minimo">
+  <input type="range" min="0" max="${n - 1}"${st} data-k="${k}" data-i="1" aria-label="${DIMS[k].name}: massimo"></div>`; };
+function build() {
+  const card = k => {
+    const L = GRADES[k].labels, n = GRADES[k].name;
+    return `<section class="card grade" id="card-${k}" data-k="${k}" style="--c:var(--${k});--n:${L.length}">
+      <header><label class="switch" data-tip="Includi le vie con gradi ${n}"><input type="checkbox" data-scale="${k}" aria-label="Includi le vie con gradi ${n}">
+        <span class="nm">${n}</span></label><span class="cnt" id="cnt-${k}"></span>${tail(k)}
+      ${chart(k, L.length)}</section>`;
+  };
+  $("grades").innerHTML = card("uiaa") + card("fr") + card("art");
+  $("nums").innerHTML = ["len", "tot", "quota", "avv"].map(k => `<div class="num" style="--n:${NUMS[k].labels.length}">
+    <header><b>${NUMS[k].name}${NUMS[k].u ? ` [${NUMS[k].u}]` : ""}</b>${tail(k)}${chart(k, NUMS[k].steps.length + 1)}</div>`).join("");
+  $("tl").style.setProperty("--n", NUMS.rip.steps.length);
+  $("tl").innerHTML = `<header><b>${NUMS.rip.name}</b>${tail("rip")}${chart("rip", NUMS.rip.steps.length + 1)}`;
+}
+function syncControls() {
+  for (const k in DIMS) {
+    const [a, b] = S.range[k], m = last(k), ins = document.querySelectorAll(`.dual input[data-k=${k}]`);
+    ins[0].value = a; ins[1].value = b;
+    const lab = p => NUMS[k] ? (p === m ? "senza limite" : NUMS[k].f(valAt(k, p))) : DIMS[k].labels[p];
+    [ins[0].dataset.tip, ins[1].dataset.tip] = NUMS[k]?.snap ? [ripAt(a), ripAt(b, true)] : [lab(a), lab(b)]; // linea del tempo: date
+    $("fill-" + k).style.cssText = `left:${a / m * 100}%;width:${(b - a) / m * 100}%`;
+    $("rng-" + k).textContent = active(k) ? rangeLabel(k) : "tutte"; // scala intera: "tutte" (vie)
+    $("rng-" + k).parentElement.classList.toggle("dirty", a !== 0 || b !== m);
+  }
+  $("rng-exp").textContent = S.exp.size ? DIR_SHORT.filter((_, i) => S.exp.has(DIRS[i])).join(", ") : "tutte";
+  $("rng-exp").parentElement.classList.toggle("dirty", S.exp.size > 0);
+  paintStars(S.giud);
+  $("rng-giud").textContent = S.giud ? giudLab() : "tutti";
+  $("rng-giud").parentElement.classList.toggle("dirty", S.giud > 0);
+  $("rng-fatte").textContent = [S.fatte ? FATTE[S.fatte] : S.con.size ? "" : "tutte", S.con.size ? "con " + [...S.con].join(" o ") : ""].filter(Boolean).join(" ");
+  $("rng-fatte").parentElement.classList.toggle("dirty", !!(S.fatte || S.con.size));
+  $("sort").value = S.sort; $("grp").value = S.grp;
+  $("dir").classList.toggle("down", S.dir < 0);
+  const menu = byMenu || !document.querySelector(`.colh[data-sort="${S.sort}"]`); // il rosso sta su chi ha scelto l'ordine: il menu (o nessuna colonna) oppure la colonna
+  for (const b of document.querySelectorAll(".colh")) { b.classList.toggle("on", !menu && b.dataset.sort === S.sort); b.lastChild.textContent = S.dir < 0 ? "↓" : "↑"; }
+  $("sort").closest(".sortbox").classList.toggle("on", menu);
+  for (const k in GRADES) {
+    const off = S.off.has(k);
+    $("card-" + k).classList.toggle("excluded", off);
+    document.querySelector(`[data-scale=${k}]`).checked = !off;
+    document.querySelectorAll(`.dual input[data-k=${k}]`).forEach(i => i.disabled = off);
+    if (off) $("rng-" + k).parentElement.classList.remove("dirty");
+  }
+}
+
+/* ---------- render ---------- */
+// fast = durante il drag di uno slider: solo la barra laterale; lista, albero e frase dopo 250 ms di quiete (o al rilascio)
+let slowT;
+function render(fast) {
+  clearTimeout(slowT);
+  syncControls();
+  DISP = friendsOf(rows.flatMap(r => r.rip)); // amici di ora: servono già al filtro (frY)
+  const cur = pick();
+  // pareti contate per gruppo: "Cima del Lago" esiste in due gruppi diversi
+  $("showBtn").textContent = `Mostra ${fmt(cur.length)} vie`;
+
+  // colonna di istogramma: ombra = vie in tutto, colore = vie con gli altri filtri; altezza su "top" (conteggi originali), in % del grafico: 2px di base, al più fino a pad px dal bordo alto (così un grafico più alto ha colonne più alte).
+  // i = indice della colonna: clic = solo quella colonna
+  const col = (k, i, off, tip, t, v, top, pad, full, fr) => { const h = n => n ? full && n > top ? "100%" : `calc(2px + (100% - ${pad + 2}px) * ${Math.min(1, n / top).toFixed(4)})` : 0;
+    return `<button class="col${off ? " off" : ""}${full && t > top ? " over" : ""}" data-k="${k}" data-i="${i}" data-tip="${tip}" aria-label="${tip}"><i class="all" style="height:${h(t)}"></i>${fr === undefined ? "" : `<i class="fr" style="height:${h(fr)}"></i>`}<i style="height:${h(v)}"></i></button>`; };
+  // istogrammi: una via conta una volta, nel suo grado massimo (come il filtro); ogni grafico ignora il proprio filtro
+  for (const k in GRADES) {
+    // la scala dell'asse y è quella dei conteggi originali, così le colonne filtrate si leggono contro quelle ombreggiate
+    const all = ALL[k], c = tally(pick(k), r => maxOf(r, k)), top = Math.max(1, ...GRADES[k].labels.map((g, i) => g === "libera" ? 0 : all[i] || 0)), [a, b] = S.range[k];
+    $("cnt-" + k).textContent = `· ${fmt(cur.filter(r => r.tok[k].length).length)} vie`;
+    const pad = GRADES[k].labels.some((_, i) => (all[i] || 0) > top) ? 12 : 8; // con "libera" oltre la scala: la colonna più alta arriva al centro del taglio
+    $("hist-" + k).innerHTML = GRADES[k].labels.map((g, i) => col(k, i, i < a || i > b, `${g} · ${c[i] || 0} vie su ${all[i] || 0}`, all[i] || 0, c[i] || 0, top, pad, true)).join(""); // 70px: colonne fino a 62px, come prima
+    $("axis-" + k).innerHTML = GRADES[k].labels.map((g, i) => `<span${i < a || i > b ? ' class="out"' : ""}>${/[+-]$/.test(g) ? "" : g}</span>`).join(""); // etichetta solo per i gradi senza + o -
+  }
+  // istogrammi dei filtri numerici: una colonna per passo, "da questo passo al successivo"; stessa logica dei gradi
+  for (const k in NUMS) {
+    // c = vie della colonna con gli altri filtri; in = quelle anche dentro l'intervallo: una colonna tagliata a metà dallo slider mostra solo le sue vie scelte
+    const bin = r => r.h[k] === undefined ? undefined : binOf(k, r.h[k]), p = pick(k), c = tally(p, bin), inn = tally(p.filter(r => inRange(r, k)), bin);
+    const cf = {}, nmf = {}; // righe scritte dagli amici (frRip): vie per stagione dell'ultima ripetizione; nmf: per colonna, con chi (Amic3 e altri utenti, io no) → vie
+    const ppl = (ps, i) => { for (const n of new Set(ps.flatMap(who).filter(n => !sameName(n, me())).map(canon))) (nmf[i] ??= {})[n] = (nmf[i][n] || 0) + 1; }; // una volta per via
+    if (NUMS[k].snap) for (const r of p) { const my = ripY(r); if (my !== undefined) ppl(r.rip.filter(q => mineDone(q) && seaOf(q["Data ripetizione"]) === Math.floor(my)), binOf(k, my)); // le mie: Amic3 dell'ultima stagione
+      const q = frRip(r).map(q => [seaOf(q["Data ripetizione"]), q]).filter(([y]) => y !== undefined); if (!q.length) continue;
+      const y = Math.max(...q.map(([y]) => y)), i = binOf(k, y + .5); cf[i] = (cf[i] || 0) + 1;
+      ppl(q.filter(([z]) => z === y).map(([, x]) => x), i); } // degli amici: autore e Amic3
+    const fnm = i => Object.entries(nmf[i] || {}).sort((a, b) => b[1] - a[1] || coll.compare(a[0], b[0])).map(([n, c]) => `${n} ${c}`).join(", ");
+    const all = ALL[k], st = NUMS[k].steps, f = NUMS[k].f, sn = NUMS[k].snap, top = Math.max(1, ...st.map((_, i) => sn && !i ? 0 : (all[i] || 0) + (sn ? cf[i] || 0 : 0))), [a, b] = S.range[k]; // linea del tempo: scala sulle stagioni (con sopra la pila degli amici, che così non satura), "Mai" deborda (alta quanto la stagione più alta)
+    $("hist-" + k).innerHTML = st.map((x, i) => { const off = i + 1 <= a || i >= b, v = (off ? c : inn)[i] || 0;
+      return col(k, i, off, `${sn ? (i ? ripLab(i) : "mai ripetute") : i === st.length - 1 ? `≥ ${f(x)}` : `${f(x)} – ${f(st[i + 1])}`} · ${v} vie${sn ? "" : ` su ${all[i] || 0}`}${sn && i && nmf[i] ? ` · ${fnm(i)}` : ""}`, all[i] || 0, v, top, sn ? 12 : 4, true, sn && i ? v + (cf[i] || 0) : undefined) }).join(""); // amici impilati sopra le mie vie della stagione // 40px: fino a 36px
+    $("axis-" + k).innerHTML = sn ? st.map((x, i) => `<span class="${i < a || i >= b ? "out" : ""}" style="left:${(i + .5) / st.length * 100}%">${i ? `<i class="ms" title="${SEAS[x % 4]}" style="color:var(${SCOL[x % 4]})">${SICO[x % 4]}</i>` : "mai"}</span>${i && !(x % 4) ? `<span class="yr" style="left:${(i + Math.min(i + 4, st.length)) / 2 / st.length * 100}%">'${String(x / 4).slice(2)}</span>` : ""}`).join("") : st.map((x, i) => `<span class="${i < a || i > b ? "out" : ""}" style="left:${i / st.length * 100}%">${f(x).replace(/ m$| /g, "")}</span>`).join("") + `<span class="${b < st.length ? "out" : ""}" style="left:100%">+</span>`; // etichette sui bordi tra le colonne (dove stanno i pollici), senza unità né spazi (1h30'); in fondo "+": l'ultima colonna è aperta
+  }
+
+  // filtri attivi
+  const chips = [];
+  // [id, etichetta (tenue), valore]
+  // tipo e grado come nella frase: una fascia di grado è un chip solo, anche se tocca UIAA e francese
+  const band = askBand(), sc = askScales();
+  if (S.off.size) chips.push(["off", "Stile", tipoLab()]);
+  if (band) chips.push(["grado", "Grado", BANDS[band].l]);
+  for (const k in DIMS) if (!S.off.has(k) && active(k) && !(band && sc.includes(k))) chips.push([k, DIMS[k].name, rangeLabel(k)]);
+  for (const f of SELECTS) if (S.sel[f]) chips.push(["sel:" + f, f, S.sel[f]]);
+  if (S.exp.size) chips.push(["exp", "Esposizione", DIRS.filter(d => S.exp.has(d)).join(", ")]);
+  if (S.giud) chips.push(["giud", "Giudizio", giudLab()]);
+  if (S.fatte) chips.push(["fatte", "Ripetizioni", FATTE[S.fatte]]);
+  if (S.con.size) chips.push(["con", "Con", [...S.con].join(" o ")]);
+  renderRip();
+  renderDial(tally(pick("exp"), r => r.exp));
+  $("chips").innerHTML = chips.map(([id, k, v]) => `<button class="chip" data-clear="${esc(id)}">${k ? `<span class="k">${esc(k)}:</span>` : ""}<b>${esc(v)}</b></button>`).join("");
+  const nf = chips.filter(([id]) => !id.startsWith("sel:")).length; // filtri non di zona: la zona sta nell'albero
+  $("advN").textContent = nf || "";
+  $("reset2").hidden = !chips.length;
+  const wc = new Set(cur.map(r => r.Gruppo + "|" + r.Parete)).size; // pareti distinte, come nel sottotitolo
+  $("askN").innerHTML = `<div class="nr"><b>${fmt(cur.length)}</b><span class="u">${cur.length === 1 ? "via" : "vie"}</span></div><div class="np">su <b>${fmt(wc)}</b> ${wc === 1 ? "parete" : "pareti"}</div>`;
+  const slow = () => { renderTree(); renderAsk(cur.length); renderList(cur); fitCols(); fitPath(); placeTot(); };
+  fast ? slowT = setTimeout(slow, 250) : slow();
+}
+
+const gopen = new Map(); // gruppi aperti/chiusi a mano
+const BODY = new Map(), GRS = new Map(); // gruppo → contenuto, scritto alla prima apertura; gruppo → nodo (le sue vie)
+let UP; // vie per parete, sottogruppo, gruppo, monti: ripiego dei riepiloghi di parete (le vie non cambiano)
+const espOrd = d => (DIRS.indexOf(d) + 6) % 8; // prima esposizione in giro da Est (0) a Nord-Est (7)
+const SORTS = {
+  nome: r => r.Via, vie: () => undefined, grado: r => r.diff, len: r => r.n.len, tot: r => r.n.tot,
+  avv: r => r.n.avv, quota: r => r.n.quota, giud: r => r.rank < 0 ? undefined : -r.rank, // ↑ = dal peggiore al migliore, come gli altri ordini
+  esp: r => r.exp.length ? espOrd(r.exp[0]) : undefined,
+};
+const coll = new Intl.Collator("it");
+
+/* ---------- ore di luce di oggi a Trento, per la barra della giornata ---------- */
+// alba e tramonto astronomici a 46,07° N, con la rifrazione (sole a -0,833°); le montagne non contano
+const LIGHT = (() => {
+  const d = new Date(), n = (d - new Date(d.getFullYear(), 0, 0)) / 864e5, rad = Math.PI / 180;
+  const dec = -23.44 * rad * Math.cos(2 * Math.PI * (n + 10) / 365), lat = 46.07 * rad;
+  const w = Math.acos((Math.sin(-0.833 * rad) - Math.sin(lat) * Math.sin(dec)) / (Math.cos(lat) * Math.cos(dec)));
+  return Math.round(2 * w / rad / 15 * 60); // minuti
+})();
+const DAY = Math.max(12, Math.ceil(LIGHT / 180) * 3) * 60; // scala della barra: almeno 12 h, a passi di 3 h, così d'estate la luce ci sta
+$("sunL").innerHTML = `<i></i>${hm(Math.floor(LIGHT / 5) * 5)} luce`; // durata della luce di oggi, per difetto a 5'
+// Colonne larghe quanto la cella più larga, tranne Via e la barra. Ogni riga è una griglia a sé: misuro le celle con le colonne
+// a max-content (intestazione compresa), poi do a tutte le righe la larghezza massima.
+const COLS = ["r-grade", "r-len", "r-tot", "esp"];
+function fitCols() {
+  const st = $("panel-vie").style;
+  COLS.forEach(c => st.setProperty("--" + c, "max-content"));
+  const w = COLS.map(c => Math.max(0, ...[...$("panel-vie").querySelectorAll(`#list .${c},#list [data-fit=${c}],[data-col=${c}]`)].map(e => e.getBoundingClientRect().width)));
+  COLS.forEach((c, i) => st.setProperty("--" + c, Math.ceil(w[i]) + "px"));
+  st.setProperty("--r-bar", Math.ceil(document.querySelector(".day-h .leg").getBoundingClientRect().width) + "px"); // barra: almeno larga quanto la sua legenda (avv. … luce), su una riga
+}
+// percorso delle fasce: se il nome non sta nella colonna, prima i livelli di mezzo diventano "…", poi anche il primo, poi tutto il percorso
+function fitPath() {
+  for (const gp of document.querySelectorAll("#list .gh .gp")) {
+    const gn = gp.parentElement.parentElement, ss = [...gp.querySelectorAll(".s:not(.e)")], over = () => gn.scrollWidth > gn.clientWidth + 1;
+    const hide = a => { a.forEach(s => s.classList.add("h")); gp.classList.add("c"); };
+    ss.forEach(s => s.classList.remove("h")); gp.classList.remove("c");
+    if (over() && ss.length > 2) hide(ss.slice(1, -1));
+    if (over()) hide(ss.slice(0, -1));
+    if (over()) hide(ss);
+  }
+}
+document.fonts?.ready.then(() => { fitCols(); fitPath(); placeTot(); }); // i font cambiano le larghezze
+
+// Tutte le barre hanno la stessa larghezza: basta misurarne una. Le larghezze dei testi sono stimate dal numero di caratteri.
+// Etichette dei tempi centrate sopra il segmento, spostate a destra quanto basta per non toccarsi, mai oltre la barra.
+// placeTot: prima tutte le misure, poi tutte le scritture, così il layout si calcola una volta sola e non una per riga
+function placeTot() {
+  const bw = $("list").querySelector(".day")?.clientWidth;
+  if (!bw) return;
+  const all = [...$("list").querySelectorAll(".day-t")].map(row => {
+    let end = -Infinity;
+    const ls = [...row.children].map(l => { const w = l.offsetWidth; // larghezza reale, freccia compresa
+      const x = Math.max(0, end + 8, l.dataset.c / 100 * bw - w / 2); end = x + w; return [l, x]; });
+    return [ls, Math.max(0, end - bw)]; // l'ultima etichetta esce dalla barra: sposta tutte a sinistra
+  });
+  for (const [ls, over] of all) for (const [l, x] of ls) l.style.cssText = `left:${Math.max(0, x - over)}px;transform:none`;
+}
+new ResizeObserver(() => { fitPath(); placeTot(); }).observe($("list"));
+new ResizeObserver(([e]) => document.body.style.setProperty("--lh", e.target.offsetHeight + "px")).observe(document.querySelector(".list-head")); // le intestazioni di parete si fermano sotto di essa
+
+/* ---------- frase-filtro: ogni parola è un <select> con preset sopra gli stessi filtri della barra laterale ---------- */
+const gi = (k, g) => GRADES[k].labels.indexOf(g);
+const same = (x, y) => x[0] === y[0] && x[1] === y[1];
+const BANDS = [ // fasce di grado; UIAA e francese insieme, così cambiare tipo tiene la fascia
+  // l = parola nella frase
+  // artificiale: stesse parole, su A0–A4
+  {l: "facile", uiaa: ["II-", "VI-"], fr: ["4a", "5c+"], art: ["libera", "A0"]}, {l: "intermedio", uiaa: ["VI", "VI+"], fr: ["6a", "6b"], art: ["A1", "A1"]},
+  {l: "impegnativo", uiaa: ["VII-", "VII"], fr: ["6b+", "6c+"], art: ["A2", "A2"]}, {l: "estremo", uiaa: ["VII+", "X+"], fr: ["7a", "8c+"], art: ["A3", "A4"]},
+];
+const EXPS = [["qualsiasi lato", []], ["Sud", ["Sud", "Sud-Est", "Sud-Ovest"]], ["Est", ["Est", "Nord-Est", "Sud-Est"]],
+  ["Ovest", ["Ovest", "Nord-Ovest", "Sud-Ovest"]], ["Nord", ["Nord", "Nord-Est", "Nord-Ovest"]]];
+const TIMES = [["qualsiasi tempo"], ["fretta (< 3h)", 0, 180], ["mezzo dì (3–5h)", 180, 300], ["giornata (5–8h)", 300, 480], ["24 ore (8–24h)", 480]]; // fasce disgiunte: da lo incluso a hi escluso
+const TIPI = [["", "di qualsiasi stile"], ["uiaa", "alpinistica"], ["fr", "sportiva"], ["art", "artificiale"]];
+const askScales = () => S.off.size === 2 && !S.off.has("art") ? ["art"] : ["uiaa", "fr"].filter(k => !S.off.has(k)); // scale della parola "grado"
+const tipoLab = () => TIPI.filter(([k]) => k && !S.off.has(k)).map(t => t[1]).join(" o ") || "nessuno stile";
+// fascia della frase che descrive i gradi: "" = nessun grado scelto, undefined = nessuna fascia
+const askBand = () => { const sc = askScales(); if (sc.every(k => !active(k))) return ""; const i = BANDS.findIndex(b => b[sc[0]] && sc.every(k => same(bandRange(k, b[k]), S.range[k]))); return i < 0 ? undefined : String(i); };
+const bandRange = (k, [lo, hi]) => [gi(k, lo), gi(k, hi)];
+const timeRange = ([, lo, hi]) => { const st = NUMS.tot.steps; return [lo ? st.indexOf(lo) : 0, hi ? st.indexOf(hi) : last("tot")]; };
+$("advT").onclick = e => { const o = $("adv").hidden = !$("adv").hidden; e.currentTarget.setAttribute("aria-expanded", !o); };
+const count = (w, v) => { const keep = structuredClone(S); setAsk(w, v); const n = pick().length; Object.assign(S, keep); return n; }; // vie con la parola w = v
+function renderAsk(n) {
+  // cur undefined = filtro impostato dalla barra laterale che nessun preset descrive: la parola mostra il filtro com'è
+  // p = punteggiatura dopo la parola, sulla stessa riga della parola
+  const sel = (name, c, opts, cur, custom, p = "") => `<span class="nw"><select class="tok" data-ask="${name}" style="--c:var(--${c})">${
+    opts.map(([v, l, m, n, d, on]) => { const k = n ?? count(name, v); return `<option value="${esc(v)}" data-n="${k}"${v === cur ? " selected" : ""}${m ? ` data-m="${esc(m)}"` : ""}${d !== undefined ? ` data-d="${d}"` : ""}${on ? " data-on" : ""}>${esc(l)}</option>`; }).join("")}${
+    cur === undefined ? `<option selected disabled>${esc(custom)}</option>` : ""}</select>${p}</span>`;
+  const sc = askScales();
+  const bands = BANDS.map((b, i) => [String(i), b]).filter(([, b]) => b[sc[0]]);
+  const free = askBand();
+  // filtro artificiale attivo con un tipo in libera: la parola "grado" lo somma, es. "intermedio | ≤ A1"
+  const artX = sc[0] !== "art" && active("art") && !S.off.has("art"), gCur = artX ? undefined : free;
+  const gTxt = [free === "" ? (artX ? "" : "qualsiasi") : free ? BANDS[free].l : sc.filter(k => active(k) && !S.off.has(k)).map(k => rangeLabel(k)).join(" | "), artX && rangeLabel("art")].filter(Boolean).join(" | "), gAny = gCur === "" || !gTxt || gTxt === "qualsiasi", gLab = gAny ? "qualsiasi grado" : gTxt;
+  // tipo = scale accese: tutte = qualsiasi, una = quel tipo, altrimenti la parola le elenca
+  const on = Object.keys(GRADES).filter(k => !S.off.has(k)), kCur = on.length === 3 ? "" : on.length === 1 ? on[0] : undefined;
+  const eCur = EXPS.findIndex(([, d]) => d.length === S.exp.size && d.every(x => S.exp.has(x)));
+  const times = TIMES.map((t, i) => [String(i), t[0], timeRange(t)]).filter(([, , r]) => !r.includes(-1));
+  const tCur = times.find(t => same(t[2], S.range.tot))?.[0];
+  // la parola "zona" apre l'albero a cascata dai gruppi (Gruppo › Parete › Settore): i monti sono già aperti; il menu nativo lo mostra rientrato
+  TREE ??= buildTree();
+  const zc = treeCnt(pick("Monti")), zone = [];
+  const zwalk = (m, d) => kids(m, zc).forEach(n => { ZN.set(n.id, n); const i = TLEV.indexOf(n.f);
+    const l = n.virt ? `Altro (${n.r.Monti})` : n.n;
+    zone.push([n.id, "\u00a0\u00a0\u00a0".repeat(d) + l, l, zc[n.id] || 0, d, !n.virt && TLEV.slice(0, i + 1).every(f => S.sel[f] === n.r[f]) && !TLEV.slice(i + 1).some(f => S.sel[f])]); zwalk(n, d + 1); });
+  zwalk({k: new Map([...TREE.k.values()].flatMap(m => [...m.k.values()].map(g => [g.id, g])))}, 0); // tutti i gruppi insieme, per numero di vie
+  // la parola "zona" mostra la briciola più a destra (es. Boè, una parete) nel colore dei monti; il menu resta quello dei gruppi
+  const leafF = SELECTS.findLast(f => S.sel[f]), leaf = leafF ? S.sel[leafF] : "";
+  $("ask").innerHTML = `<div class="ask-k">Cerca fra ${fmt(rows.length)} vie lunghe su ${fmt(new Set(rows.map(r => r.Gruppo + "|" + r.Parete)).size)} pareti <button class="link" id="shuffle" title="Frase a caso" aria-label="Frase a caso"><span class="ms" aria-hidden="true">casino</span></button></div><p>Una via ${
+    sel("tipo", "t-tipo", TIPI, kCur, tipoLab())} di ${gAny ? "" : "grado "}${ // "qualsiasi grado" nel colore della parola; con una fascia "grado" resta testo normale
+    sel("grado", "t-grado", [["", "qualsiasi grado"], ...bands.map(([i, b]) => [i, b.l])], gCur, gLab, ",")} esposta a ${
+    sel("exp", "t-exp", EXPS.map(([l], i) => [String(i), l]), eCur < 0 ? undefined : String(eCur), S.exp.size === 1 ? [...S.exp][0] : DIRS.filter(d => S.exp.has(d)).map(d => DIR_SHORT[DIRS.indexOf(d)]).join(" | "), ",")} da chiudere in ${
+    sel("tempo", "t-time", times.map(([i, l]) => [i, l]), tCur, rangeLabel("tot"), ".")}</p>`;
+  // la parola "zona" sta nel titolo, con la sua preposizione: "Domani si scala sulle Pale di S. Martino?"
+  const pz = leaf ? prepOf(leaf) : "nella"; // senza zona: "nella Valle incantata" = tutto il Trentino
+  $("askZ").innerHTML = `Domani si scala ${pz}${pz.endsWith("'") ? "" : " "}${sel("zona", "t-zone", [["", "Valle Incantata", "tutto il Trentino"], ...zone], leaf ? undefined : "", leaf, "?")}`;
+}
+$("ask").addEventListener("click", e => {
+  if (!e.target.closest("#shuffle")) return;
+  // frase da zero, poi parole a caso in ordine a caso: alla prima scelta senza vie si toglie l'ultima e ci si ferma; una sola voce nella cronologia
+  const ws = [["tipo", ""], ["grado", ""], ["exp", "0"], ["tempo", "0"], ["zona", ""]];
+  ws.forEach(([w, v]) => setAsk(w, v));
+  for (const [w] of ws.sort(() => Math.random() - .5)) { // ponytail: sort casuale non uniforme, basta per 5 parole
+    renderAsk(); // le voci di grado e zona dipendono dalle parole già scelte: basta la frase, il resto lo disegna update alla fine
+    const o = [...document.querySelector(`.ask [data-ask=${w}]`).options].filter(o => !o.disabled), keep = structuredClone(S);
+    setAsk(w, o[Math.floor(Math.random() * o.length)].value);
+    if (!pick().length) { Object.assign(S, keep); break; }
+  }
+  update("dice");
+});
+document.querySelector(".ask").addEventListener("change", e => { if (!e.target.dataset.ask) return; setAsk(e.target.dataset.ask, e.target.value); update(); });
+function setAsk(ask, v) {
+  if (ask === "tipo") {
+    // tra artificiale e gli altri tipi la parola "grado" cambia scala: i gradi ripartono da tutti
+    if ((askScales()[0] === "art") !== (v === "art")) for (const k in GRADES) S.range[k] = [0, last(k)];
+    S.off = new Set(v ? Object.keys(GRADES).filter(k => k !== v) : []); // un tipo = solo la sua scala accesa; "qualsiasi" le riaccende tutte
+  } else if (ask === "grado") {
+    if (v === "") for (const k in GRADES) S.range[k] = [0, last(k)]; // "qualsiasi" azzera anche l'artificiale sommato
+    else for (const [k, b] of Object.entries(BANDS[v])) if (askScales().includes(k)) S.range[k] = bandRange(k, b); // solo le scale della frase: "facile" con tipo qualsiasi non tocca l'artificiale
+  } else if (ask === "exp") S.exp = new Set(EXPS[v][1]);
+  else if (ask === "tempo") S.range.tot = timeRange(TIMES[v]);
+  else if (ask === "zona") { const n = ZN.get(v), k = n ? SELECTS.indexOf(n.f) : -1; SELECTS.forEach((f, j) => S.sel[f] = j <= k ? n.r[f] : ""); } // nodo dell'albero: tutto il percorso fino a lui ("Altro" = solo i monti)
+}
+function renderList(cur) {
+  const key = SORTS[S.sort];
+  const cmpTail = (x, y) => { for (let i = 1; i < Math.max(x.length, y.length); i++) if ((x[i] ?? -1) !== (y[i] ?? -1)) return (x[i] ?? -1) - (y[i] ?? -1); return 0; }; // grado che manca = più basso di tutti
+  const sd = d => Math.abs(Math.abs(d) - .01) < 1e-6 ? d : d * S.dir; // il verso vale per tutto, tranne UIAA e francese allo stesso livello (scarto 0,01, lev): UIAA sempre prima
+  const cmp = (x, y) => x === undefined || y === undefined ? (x === undefined) - (y === undefined) // dati mancanti sempre in fondo
+    : Array.isArray(x) ? x[0] - y[0] || sd(cmpTail(x, y)) // grado [libera o artificiale, livelli…]: l'artificiale sempre in fondo; il verso vale per i livelli
+    : typeof x === "string" ? coll.compare(x, y) * S.dir : sd(x - y);
+  const kv = new Map(cur.map(r => [r, key(r)])); // chiavi calcolate una volta, non a ogni confronto
+  const list = [...cur].sort((a, b) => cmp(kv.get(a), kv.get(b)) || (S.sort === "grado" && cmp(a.n.tot, b.n.tot)) || coll.compare(a.Via, b.Via)); // a pari valore: per ore (solo il grado, nello stesso verso), poi per nome della via
+  // un settore per ogni esposizione della via, colorato per sole (indice in DIRS → --e0 nord … --e4 sud)
+  const mini = e => e.length ? `<span class="esp" data-tip="${esc(e.join(", "))}">${disc(e)}${DIR_SHORT[DIRS.indexOf(e[0])] || ""}</span>` : `<span class="esp n na">—</span>`;
+  // gradi in libera su una riga, separati da virgola e colorati per scala; obbligato sotto
+  const grade = r => `<span class="gl">${toks(r["G. libera"]).map(t => `<span style="color:var(--${scaleOf(t) || "text2"})">${esc(t)}</span>`).join(`<span class="sep">, </span>`) || "—"}</span>` +
+    (r["G. obbligato"] ? `<span class="obbl" data-tip="Grado obbligato"><b>obbl.</b> ${esc(toks(r["G. obbligato"]).join(", "))}</span>` : "");
+  const dd = (l, v) => v ? `<dl><dt>${l}</dt><dd>${v}</dd></dl>` : "";
+  const m = v => v ? esc(v) + " m" : "";
+  // raggruppate al livello scelto (S.grp, di solito parete): dentro il gruppo vale l'ordinamento scelto; i gruppi si ordinano prima, con gval
+  // 5–11: gruppi per valore della via: primo grado, sviluppo a 20 m, durata complessiva a 30', prima esposizione, avvicinamento, quota, giudizio; bin = [valore per l'ordine, nome] o niente
+  const g = S.grp, hier = g < 5, NONE = ["Senza monti", "Senza gruppo", "Senza sottogruppo", "Senza parete", "Senza settore", "Senza grado", "Senza sviluppo", "Senza durata", "Senza esposizione", "Senza avvicinamento", "Senza quota", "Senza giudizio"][g];
+  const bin = [, , , , , r => { if (!r.g0) return; // grado intero del primo grado: II III IV (con + e -), 5* 6* 7* (da a a c+), A* (tutti gli artificiali)
+      const [k, i] = r.g0, w = k === "uiaa" ? 3 : k === "fr" ? 6 : 99, j = Math.floor(i / w);
+      return [lev(k, j * w), k === "uiaa" ? ROM[j] : k === "fr" ? (j + 4) + "*" : "A*"]; }, // ordine: livello del grado più basso del gruppo
+    r => r.n.len !== undefined && (b => [b, `${b * 20} › ${b * 20 + 20} m`])(Math.floor(r.n.len / 20)),
+    r => r.n.tot !== undefined && (b => [b, `${hm(b * 30)} › ${hm(b * 30 + 30)}`])(Math.floor(r.n.tot / 30)),
+    r => r.exp.length && [espOrd(r.exp[0]), r.exp[0]],
+    r => r.n.avv !== undefined && (b => [b, `${hm(b * 15)} › ${hm(b * 15 + 15)}`])(Math.floor(r.n.avv / 15)),
+    r => r.n.quota !== undefined && (b => [b, `${fmt(b * 200)} › ${fmt(b * 200 + 200)} m`])(Math.floor(r.n.quota / 200)),
+    r => r.rank >= 0 && [r.rank, r.Giudizio]][g]; // avvicinamento a 15', quota a 200 m, giudizio dal migliore
+  const H = SELECTS, nm = (r, a, b, t) => [...new Set(H.slice(a, b).map(f => r[f]).filter(Boolean))].filter(x => x !== t); // nomi senza ripetizioni
+  const lab = (n, r) => (hier ? nm(r, n.lv + 1, 5, n.t) : nm(r, 3, 5)).join(" - "); // i livelli sotto il gruppo; gruppi per valore: parete e settore
+  const gkey = hier ? r => H.slice(0, g + 1).map(f => r[f]).join("|") : r => g + ":" + (bin(r)?.[0] ?? ""); // gruppo più piccolo della via (ripiego dei riepiloghi)
+  // albero dei gruppi: per luogo un nodo per ogni livello con un nome, da Monti al livello scelto (i livelli vuoti si saltano); per valore un livello solo.
+  // nodo = le sue vie (array) con k = chiave, t = nome, v = valore per l'ordine, lv = livello in H, kids = nodi figli, own = vie scritte nel nodo stesso
+  const node = (k, t, v, lv) => Object.assign([], {k, t, v, lv, kids: new Map(), own: []}), root = node("", "", undefined, -1);
+  for (const r of list) { let n = root; const b = hier ? undefined : bin(r) || [undefined, NONE];
+    const nms = hier ? nm(r, 0, g + 1) : [], path = [[gkey(r), hier ? nms.at(-1) ?? "" : b[1], b?.[0], g]]; // fascia piatta al livello scelto; per luogo i livelli sopra stanno nel titolo, in grigio (rs.a)
+    for (const [k, t, v, lv] of path) { if (!n.kids.has(k)) n.kids.set(k, node(k, t, v, lv)); (n = n.kids.get(k)).push(r); }
+    if (hier) n.a = nms.slice(0, -1);
+    n.own.push(r); }
+  // un gruppo con una sola via (con i suoi sottogruppi) non ha fascia: la via sta nel gruppo sopra, nell'ordine della lista
+  const ix = new Map(list.map((r, i) => [r, i]));
+  const fold = n => { for (const [k, c] of n.kids) { fold(c); if (n !== root && c.length === 1) { n.own.push(c[0]); n.kids.delete(k); } } n.own.sort((a, b) => ix.get(a) - ix.get(b)); };
+  if (hier) fold(root);
+  // riepilogo della parete: avvicinamento mediano, quota mediana di partenza → arrivo (a 10 m), primo grado di ogni via, un intervallo per scala (dal più basso al più alto), esposizione dominante
+  // dato che manca in tutte le vie filtrate: si prende da tutte le vie della parete (senza filtri), se no del sottogruppo, del gruppo, dei monti.
+  // così la riga di parete non resta vuota; le righe delle vie mostrano solo i loro dati
+  const up = (rs, fn) => {
+    let v = fn(rs); if (v.length || !hier) return v; // gruppi per valore: solo le loro vie
+    const pre = j => r => H.slice(0, j + 1).map(f => r[f]).join("|");
+    if (UP?.g !== g) UP = Object.assign([gkey, pre(2), pre(1), pre(0)].map(f => [f, Map.groupBy(rows, f)]), {g}); // di nuovo se cambia il livello dei gruppi
+    const [[, W], ...P] = UP; // tutte le vie delle pareti del gruppo (più d'una se unite), nell'ordine dei dati
+    if ((v = fn([...new Set(rs.map(gkey))].flatMap(k => W.get(k)).sort((a, b) => a.id - b.id))).length) return v;
+    for (const [f, m] of P) if ((v = fn(m.get(f(rs[0])))).length) return v;
+    return v;
+  };
+  // grado della parete: primo grado di ogni via, ordinato, un elenco per scala; l'artificiale invece con tutti i suoi gradi, in qualsiasi posizione; lo stesso dell'intervallo mostrato
+  const first = r => r.g0?.[0]; // scala del primo grado
+  const grs = rs => { const gs = {}; for (const [k, i] of up(rs, a => a.flatMap(r => [...(first(r) && first(r) !== "art" ? [r.g0] : []), ...r.tok.art.map(i => ["art", i])]))) (gs[k] ??= []).push(i);
+    for (const k in gs) gs[k].sort((x, y) => x - y); return gs; };
+  // valore di una parete per l'ordinamento: nome = titolo, giudizio = media dei punti (più punti = migliore), altro = mediana delle vie.
+  // a pari valore: prima la parete con più vie, poi per nome
+    const gval = rs => { if (S.sort === "nome") return hier ? rs.a.join("\n") + "\n" + rs.t : rs.v; // gruppi per valore: in ordine di valore
+    if (S.sort === "vie") return rs.length; // dentro la parete le vie restano per nome
+    if (S.sort === "grado") { // prima i gruppi con gradi in libera (UIAA e francese intercalati), poi quelli solo artificiali; poi primo grado più basso e più alto (livello comune), poi grado più alto delle vie
+      const gs = grs(rs), fl = ["uiaa", "fr"].flatMap(k => (gs[k] || []).map(i => lev(k, i))), a = fl.length ? fl : (gs.art || []).map(i => lev("art", i)); if (!a.length) return;
+      const c = +!fl.length, hard = Math.max(-1, ...rs.filter(r => r.diff?.[0] === c).flatMap(r => r.diff.slice(1).filter(v => v >= 100 === !!c)));
+      return [c, Math.min(...a), Math.max(...a), hard]; }
+    if (S.sort === "tot" || S.sort === "avv" || S.sort === "len") { // durata, avvicinamento e sviluppo: crescente = via più breve, decrescente = più lunga; l'altro estremo disambigua
+      const v = up(rs, a => vals(a, S.sort)); if (!v.length) return;
+      const lo = Math.min(...v), hi = Math.max(...v); return S.dir > 0 ? [0, lo, hi] : [0, hi, lo]; } // 0: nessuna categoria
+    if (S.sort === "quota") { const v = up(rs, a => vals(a, "quota")); return v.length ? med(v) : undefined; } // come la quota mostrata nella fascia, con lo stesso ripiego
+    const v = rs.map(key).filter(x => x !== undefined);
+    return !v.length ? undefined : S.sort === "giud" ? sum(v.map(i => PTS[-i])) / v.length : med(v); };
+  // ogni nodo: profondità, valore per l'ordine, in GRS per chiave (fat, "apri tutti", ricerca)
+  BODY.clear(); GRS.clear();
+  const walk = (n, d) => { for (const c of n.kids.values()) { Object.assign(c, {d, gv: gval(c)}); GRS.set(c.k, c); walk(c, d + 1); } }; walk(root, 0);
+  const kids = n => [...n.kids.values()].sort((a, b) => cmp(a.gv, b.gv) || b.length - a.length || coll.compare(a.t, b.t)); // a pari valore: più vie, poi per nome
+  // durata complessiva della parete, colonna Ore: dalla via più breve alla più lunga, arrotondate
+  const totRange = rs => { const v = up(rs, a => vals(a, "tot")); if (!v.length) return "";
+    const rd = m => m < 60 ? Math.round(m / 15) * 15 : Math.round(m / 60) * 60; // a 15' sotto l'ora, all'ora sopra
+    const lo = rd(Math.min(...v)), hi = rd(Math.max(...v));
+    return `<span class="gtot" data-fit="r-tot"><b data-tip="Ore: dalla via più breve alla più lunga">${lo === hi ? hm(lo) : `${lo < 60 === hi < 60 ? hm(lo).slice(0, -1) : hm(lo)} › ${hm(hi)}`}</b></span>`; }; // unità solo in fondo se uguale: 6 › 8h, 30 › 45'; se no 45' › 2h
+  const stats = rs => {
+    const av = up(rs, a => vals(a, "avv")), sv = up(rs, a => vals(a, "len")), qu = up(rs, a => vals(a, "quota")), ar = up(rs, a => a.map(r => parseFloat(r["Quota arrivo"])).filter(v => !isNaN(v)));
+    const gs = grs(rs); // grado: un intervallo per ogni scala presente (primo grado di ogni via; artificiale: tutti)
+    const ec = tally(up(rs, a => a.flatMap(r => r.exp)), d => d), top = Object.keys(ec).sort((x, y) => ec[y] - ec[x])[0];
+    const it = (tip, t, c = "") => `<span class="${c}" data-tip="${tip}">${t}</span>`;
+    // vie per tipo, sotto ogni intervallo di grado: conta la scala del primo grado di ogni via (come l'intervallo);
+    // una via con un grado in artificiale in qualsiasi posizione conta solo come artificiale
+    const PL = {uiaa: ["via alpinistica", "vie alpinistiche"], fr: ["via sportiva", "vie sportive"], art: ["via artificiale", "vie artificiali"]};
+    const cn = tally(rs, r => r.tok.art.length ? "art" : first(r));
+    const grades = Object.keys(GRADES).filter(k => gs[k]).map(k => { const d = gs[k], L = GRADES[k].labels, a = L[d[0]], b = L[d.at(-1)];
+      return `<span class="gg1">${it(`${GRADES[k].name}: dal più basso al più alto ${k === "art" ? "grado in artificiale" : "primo grado"} delle vie`, a === b ? a : k === "art" ? `${a}-${b.slice(1)}` : `${a} › ${b}`, "gl g" + k)}${
+        cn[k] ? `<i style="--k:var(--${k})" data-tip="${cn[k]} ${PL[k][+(cn[k] > 1)]}">${cn[k]}</i>` : ""}</span>`; }).join(`<span class="gl gsep">,&nbsp;</span>`); // virgola come nelle righe, senza colore di scala; spazio non separabile: .gg è flex e toglie lo spazio in fondo a ogni elemento
+    // barra della giornata con le mediane dei tre tratti (avvicinamento, via, discesa), come nelle righe
+    const md = [av, up(rs, a => vals(a, "dur")), up(rs, a => a.map(r => +r["Min. discesa"]).filter(v => v > 0))].map(a => a.length ? Math.round(med(a) / 10) * 10 : 0), tot = sum(md);
+    const bar = tot ? `<span class="gt">${dayBar(md, Math.max(DAY, tot), dayTip(...md.map(v => v || undefined), false, true))}</span>` : "";
+    // sviluppo: dalla via più corta alla più lunga; quota mediana sotto, al passaggio, come il dislivello nelle righe
+    const lo = Math.min(...sv), hi = Math.max(...sv), qt = [qu, ar].filter(a => a.length).map(a => fmt(Math.round(med(a) / 10) * 10)).join(" › ");
+    const len = sv.length || qt ? `<span class="glen" data-fit="r-len">${sv.length ? `<b data-tip="Sviluppo: dalla via più corta alla più lunga">${lo === hi ? fmt(lo) : `${fmt(lo)} › ${fmt(hi)}`} m</b>` : `<b class="na">—</b>`}${qt ? it("Quota mediana: partenza › arrivo", qt + " mslm") : ""}</span>` : "";
+    // le celle seguono le colonne delle righe: grado sotto "Grado", sviluppo sotto "Sviluppo", avvicinamento sotto la barra, esposizione sotto "Espos."
+    return `<span class="gi">${grades ? `<span class="gg" data-fit="r-grade">${grades}</span>` : ""}${len}${totRange(rs)}${bar}${
+      top ? it("Esposizione prevalente: " + top, `${disc(Object.keys(ec), ec)}${DIR_SHORT[DIRS.indexOf(top)]}`, "esp") .replace('class="esp"', 'class="esp" data-fit="esp"') : ""}</span>`; };
+  // giudizio medio della parete (punti PTS / 2 = stelle, a mezze stelle), sotto il nome al passaggio
+  const grate = rs => { const v = rs.filter(r => r.rank >= 0); if (!v.length) return "";
+    const st = Math.round(sum(v.map(r => PTS[r.rank])) / v.length) / 2;
+    return `<span class="rate grate${st > 5 ? " top" : ""}" style="--r:${st}" data-tip="Giudizio medio di ${v.length} ${v.length === 1 ? "via" : "vie"}"></span>`; };
+  const head = (rs, on) => { const r = rs[0];
+    return `<button class="gh" data-grp="${esc(rs.k)}" aria-expanded="${on}" style="--c:${mc(r.Monti)};--d:${rs.d}"><span class="gn"><span class="ch">›</span><span class="gcw"><span><em class="gc">${rs.length}</em><span>${rs.length === 1 ? "via" : "vie"}</span></span><span class="gf"></span></span><b>${rs.a ? `<span class="gp">${rs.a.map((x, i) => `<span class="s">${esc(x)}</span>${i ? "" : '<span class="s e">…</span>'}`).join("")}</span>` : ""}${esc(rs.t)}<span class="g2">${grate(rs)}</span></b></span>${stats(rs)}</button>`; };
+  // celle che fitCols misura: grado, sviluppo, durata, esposizione
+  const FIT = [r => `<div class="r-grade">${grade(r)}</div>`,
+    r => `<div class="r-len">${r.Sviluppo ? `<b>${esc(r.Sviluppo)} m</b>` : `<b class="na">—</b>`}${r["Disl+ totale"] ? `<span data-tip="Dislivello totale">↑ ${esc(r["Disl+ totale"])} m</span>` : ""}</div>`,
+    r => `<div class="r-tot">${r.n.tot !== undefined ? `<b data-tip="Ore${r.durEst ? ", via stimata dallo sviluppo" : ""}">${hm(r.n.tot, 1)}</b>` : `<b class="na">—</b>`}</div>`,
+    r => mini(r.exp)];
+  // una parete chiusa è vuota: le sue righe si scrivono alla prima apertura (BODY). Perché le colonne restino quelle di tutte le vie,
+  // le celle distinte delle pareti chiuse stanno in righe di misura nascoste in fondo alla lista: ogni cella una volta sola, il layout costa poco
+  const cs = FIT.map(f => [...new Set(list.map(f))]);
+  const meas = Array.from({length: Math.max(0, ...cs.map(c => c.length))}, (_, i) => { const [g, l, t, e] = cs.map(c => c[i] ?? "<div></div>");
+    return `<details class="route"><summary><div></div>${g}${l}${t}<div></div>${e}</summary></details>`; }).join("");
+  // un gruppo chiuso è vuoto: il suo contenuto (gruppi figli, poi vie) si scrive alla prima apertura (BODY); aperto a mano, o da solo tra i fratelli
+  const grp = (n, sibs) => { const on = gopen.get(n.k) ?? sibs === 1; BODY.set(n.k, () => inner(n));
+    return `<div class="grp" style="--c:${mc(n[0].Monti)}">` + head(n, on) + `<div class="gb${on ? "" : " shut"}"${on ? "" : " data-lazy"}>` + (on ? inner(n) : "") + "</div></div>"; };
+  const inner = n => { const ks = kids(n); return ks.map(c => grp(c, ks.length)).join("") + n.own.map(r => full(r, n)).join(""); };
+  $("list").innerHTML = list.length ? inner(root) + `<div class="gb shut" aria-hidden="true">${meas}</div>`
+    : `<div class="empty">Nessuna via con questi filtri.<br>Rimuovi un filtro dai chip in alto.</div>`;
+  allIco();
+  paint($("list"));
+  function full(r, n) { // riga completa, nel gruppo n
+    // avvicinamento, via, discesa; est = durata stimata dallo sviluppo (solo tooltip)
+    const t = [["avv.", r.n.avv], ["via", r.n.dur, r.durEst], ["disc.", r["Min. discesa"] ? +r["Min. discesa"] : undefined]]
+      .map(([l, v, est]) => [l, v === undefined ? "—" : hm(v), est, v]);
+    // barra della giornata su 0–DAY; oltre DAY la scala si allarga alla durata totale
+    const W = Math.max(DAY, r.n.tot || 0);
+    const day = `${dayBar(t.map(x => x[3]), W, dayTip(t[0][3], t[1][3], t[2][3], r.durEst))}
+      <div class="day-t">${t.map(([, s, est, v], i) => { const c = (t.slice(0, i).reduce((a, x) => a + (x[3] || 0), 0) + v / 2) / W * 100;
+        return v ? `<span style="--c:${c.toFixed(2)}%" data-c="${c.toFixed(2)}" data-tip="${["Avvicinamento", "Durata della via", "Discesa"][i]}${est ? ", stimata dallo sviluppo" : ""}"><i${i === 1 ? "" : ` class="ob"`}>${"↗↑↘"[i]}</i> ${est ? "~" + s : s}</span>` : ""; }).join("")}</div>`;
+    return `<details class="route" data-id="${r.id}"${open.has(r.id) ? " open" : ""}>
+    <summary>
+      <span class="bmw">${bm(r)}<span class="bmm"><button type="button" data-quick="0">Ripetuta oggi</button><button type="button" data-quick="1">Ripetuta ieri</button><button type="button" data-quick="" aria-pressed="${todo(r)}"${repeated(r) ? " hidden" : ""}${todo(r) && !todoMine(r) ? " disabled title=\"Piano condiviso: lo toglie chi l'ha scritto\"" : ""}>Da fare!</button></span></span><div class="r-name"><b>${r.Via ? `<span class="via">${esc(r.Via)}</span>` : ""}${lab(n, r) ? ` <span class="set">(${esc(lab(n, r))})</span>` : ""}</b><div class="sub">${r.rank < 0 ? "" : rate(r)}${r.Comune ? `<span class="loc">${r.rank < 0 ? "" : `<span class="dot">·</span>`}${esc(`${r.Comune} (${r.Provincia})`)}</span>` : ""}${r.Url ? `<a class="ext ms" href="${esc(r.Url)}" target="_blank" rel="noopener" aria-label="Relazione" data-tip="Relazione">open_in_new</a>` : ""}</div></div>
+      ${FIT[0](r)}${FIT[1](r)}${FIT[2](r)}
+      <div class="r-times">${day}</div>
+      ${mini(r.exp)}
+    </summary>
+    <div class="detail">
+      ${dd("Partenza", [r["Località di partenza"], r.Comune && `${r.Comune} (${r.Provincia})`].filter(Boolean).map(esc).join(", "))}
+      ${r["G. obbligato"] ? dd("Grado / Obbligato", esc(toks(r["G. libera"]).join(", ") + " / " + toks(r["G. obbligato"]).join(", ")))
+        : dd("Grado", esc(toks(r["G. libera"]).join(", ")))}
+      ${dd("Protezioni", esc(toks(r.Protezioni).join(", ")))}
+      ${dd("Esposizione", esc(r.Esposizione))}
+      ${dd("Quote", r["Quota partenza"] ? `${m(r["Quota partenza"])} › ${m(r["Quota arrivo"])}` : "")}
+      ${dd("Giudizio", esc(r.Giudizio))}
+      ${dd("Aggiornata", esc(r["Data uscita/update"].replace(/^(\d{4})-(\d\d)-\d\d$/, (_, y, mo) => "GenFebMarAprMagGiuLugAgoSetOttNovDic".substr(mo * 3 - 3, 3) + " " + y)))}
+      ${r.Url ? `<div class="go"><a href="${esc(r.Url)}" target="_blank" rel="noopener">Relazione <span class="ms">arrow_outward</span></a></div>` : ""}
+      <div class="rips">${ripsHtml(r)}</div>
+    </div></details>`;
+  }
+}
+
+// albero delle zone Monti › Gruppo › Parete › Settore; le vie senza gruppo stanno in "Altro", sempre in fondo
+const TLEV = ["Monti", "Gruppo", "Parete", "Settore"], altri = new Set(), tog = new Map(); // tog = id nodo → aperto/chiuso a mano dal chevron (vale più della scelta e dell'apertura automatica), senza scegliere la zona; // altri = monti con "Altro" aperto a mano
+const tv = (r, f) => r[f] || (f === "Gruppo" ? "Altro" : ""); // nome del nodo; "Altro" è virtuale
+let TREE, NODES = [];
+const ZN = new Map(); // id nodo → nodo, per la parola "zona"
+/* prep: preposizione del titolo ("Domani si scala sul Sella?"). Prima la colonna Prep di zone.tsv (per il nome più basso della riga),
+   poi la regola sulla prima parola del nome, poi "a". Nomi con l'articolo proprio ("La Cingla") prendono "su". */
+const PREP_W = Object.fromEntries(Object.entries({
+  sul: "Monte Piz Sass Sasso Sas Col Campanile Dente Pilastro Primo Secondo Terzo Castelletto Crozzon Cimon Massiccio Mur Muro Lastone Spallone Avancorpo Settore Strapiombo Salame Scoglio Torrione Croz Pertugio Pretipizio Mulaz Cir Grande Piccolo Brenta Sella Catinaccio Sassolungo Carega Puez Conturines Boè Cherle Pissadù Putia Vallon Ortiga Adamello Antiscudo Anglone Brento Casale Colodri Colt Dain Vael",
+  sulla: "Cima Torre Punta Parete Pala Rupe Croda Guglia Roda Corna Forcella Furchetta Piramide Prima Seconda Terza Quarta Quinta Spalla Anticima Croce Costiera Paganella Piccola Placconata Zebrata P.",
+  sui: "Monti Strapiombi Dirupi Lastoni Pilastri Monzoni", sulle: "Pale Torri Cime Coste Odle Fanis Porte Coronelle Mésules Meisules",
+  nel: "Lagorai", nella: "Gola", nelle: "Dolomiti Prealpi Alpi Piccole", in: "Val Valle Vallarsa Marmolada Trentino",
+}).flatMap(([p, ws]) => ws.split(" ").map(w => [w, p])));
+// forma base + iniziale del nome: sull'Antiscudo, sullo Scudo, sugli Strapiombi, ad Anglone
+function artic(p, name) {
+  const v = /^[aeiouàèéìòóù]/i.test(name), sc = /^(s[^aeiouàèéìòóù]|z|gn|ps|x|y)/i.test(name);
+  if (p === "sul" || p === "nel") return v ? p + "l'" : sc ? p + "lo" : p;
+  if (p === "sulla" || p === "nella") return v ? p.slice(0, -1) + "'" : p;
+  if (p === "sui" || p === "nei") return v || sc ? p.slice(0, -1) + "gli" : p;
+  if (p === "a") return /^a/i.test(name) ? "ad" : p;
+  return p;
+}
+let PREP = {}; // nome → preposizione, dalla colonna Prep di zone.tsv
+const prepRule = name => /^(il|lo|la|i|gli|le|l')\b/i.test(name) ? "su" : artic(PREP_W[name.split(/[\s\/'-]/)[0]] || "a", name);
+const prepOf = name => PREP[name] || prepRule(name);
+/* /prep */
+const treeCnt = rs => { const cnt = {}; for (const r of rs) { let p = ""; for (const f of TLEV) { const v = tv(r, f); if (v) { p += "\u0001" + v; cnt[p] = (cnt[p] || 0) + 1; } } } return cnt; };
+const kids = (m, cnt) => [...m.k.values()].sort((a, b) => a.virt - b.virt || (cnt[b.id] || 0) - (cnt[a.id] || 0) || a.n.localeCompare(b.n, "it"));
+function buildTree() {
+  const root = {k: new Map()};
+  for (const r of rows) { let n = root, path = "";
+    for (const f of TLEV) { const v = tv(r, f); if (!v) continue; path += "\u0001" + v;
+      if (!n.k.has(v)) n.k.set(v, {n: v, f, id: path, r, virt: f === "Gruppo" && !r.Gruppo, k: new Map()});
+      n = n.k.get(v); } }
+  return root;
+}
+function renderTree() {
+  TREE ??= buildTree();
+  const cur = pick("Monti"), cnt = treeCnt(cur); // i conteggi ignorano la zona scelta: navigazione libera
+  NODES = [];
+  const out = [`<button class="all${SELECTS.some(f => S.sel[f]) ? "" : " on"}" data-node="-1" style="--d:0"><span class="ch"></span><span class="nm">Tutto il Trentino</span><span class="n">${fmt(cur.length)}</span></button>`];
+  const walk = (m, d) => kids(m, cnt).forEach(n => {
+    const i = TLEV.indexOf(n.f), here = TLEV.slice(0, i + 1).every(f => S.sel[f] === n.r[f]); // il percorso scelto passa da qui (per "Altro": Gruppo vuoto)
+    const on = !n.virt && here && !TLEV.slice(i + 1).some(f => S.sel[f]);
+    const auto = n.virt ? altri.has(n.r.Monti) || (here && S.sel.Parete) : here && S.sel[n.f], open = n.k.size && (tog.get(n.id) ?? (auto || m.k.size === 1)); // aperto: scelta a mano, poi percorso scelto, poi figlio unico
+    if (open) tog.set(n.id, true); // aperto resta aperto: scegliere un'altra zona non chiude i rami già aperti (solo il chevron li chiude)
+    NODES.push(n); const c = cnt[n.id] || 0;
+    out.push(`<div class="tn"><button class="${on ? "on" : here && !n.virt ? "path" : ""}${c ? "" : " z"}${d ? "" : " l1"}" data-node="${NODES.length - 1}" style="--d:${d};--c:${mc(n.r.Monti)}"${n.k.size ? ` aria-expanded="${!!open}"` : ""}><span class="ch"${n.k.size ? " data-chev" : ""}>${n.k.size ? "›" : ""}</span><span class="nm">${esc(n.n)}</span><span class="n">${c}</span></button>`);
+    if (open) walk(n, d + 1);
+    out.push("</div>");
+  });
+  walk(TREE, 0);
+  $("tree").innerHTML = out.join("");
+}
+function pickNode(i) {
+  if (i < 0) { for (const f of SELECTS) S.sel[f] = ""; return; }
+  const n = NODES[i], k = SELECTS.indexOf(n.f);
+  if (n.virt) { const m = n.r.Monti; altri.has(m) ? altri.delete(m) : altri.add(m); if (S.sel.Monti !== m || S.sel.Gruppo) SELECTS.forEach((f, j) => S.sel[f] = j ? "" : m); return; }
+  const t = TLEV.indexOf(n.f), was = TLEV.slice(0, t + 1).every(f => S.sel[f] === n.r[f]) && !TLEV.slice(t + 1).some(f => S.sel[f]);
+  // un clic sul nodo già scelto sale al livello sopra; altrimenti sceglie il percorso fino al nodo
+  SELECTS.forEach((f, j) => S.sel[f] = j <= (was ? k - 1 : k) ? n.r[f] : "");
+}
+
+// quadrante dei filtri: per ogni direzione un'area del clic e una barra lunga come le vie con gli altri filtri.
+// Lunghezza sulla direzione più piena con i filtri di ora (niente ombra dei conteggi originali), 2 unità di base, niente per 0 vie.
+// ripetizioni: quattro stati (tutte, ripetute, nuove, da fare!) e Amic3; conteggi con gli altri filtri, come gli istogrammi
+const FATTE = {si: "ripetute", no: "nuove", sv: "da fare!"}; // filtro Ripetizioni: valore nell'URL → etichetta
+function renderRip() {
+  const p = pick("fatte"), n = p.filter(done).length;
+  $("fatte").innerHTML = [["", "Tutte", p.length], ["si", "Ripetute", n], ["no", "Nuove", p.length - n], ["sv", "Da fare!", p.filter(todo).length]]
+    .map(([v, l, c]) => `<button data-fatte="${v}" aria-pressed="${S.fatte === v}"><span><b>${fmt(c)}</b>${l}</span><span class="z" aria-hidden="true"><b>000</b>${l}</span></button>`).join("");
+  DISP = friendsOf(rows.flatMap(r => r.rip)); // anche un Amic3 appena scritto diventa un amico
+  const am = r => [...new Set(r.rip.flatMap(who).filter(n => DISP.has(nk(n))).map(canon))], c = tally(pick("con"), am); // vie per persona, una volta per via
+  const all = tally(rows, am), names = Object.keys(all).sort((a, b) => (c[b] || 0) - (c[a] || 0) || all[b] - all[a] || coll.compare(a, b)); // per vie di ora, poi per vie in tutto
+  $("con").innerHTML = names.map(n => `<button data-con="${esc(n)}" aria-pressed="${S.con.has(n)}"${c[n] ? "" : ' class="z0"'}>${esc(n)}<i>${c[n] || 0}</i></button>`).join("");
+}
+$("fatte").onclick = e => { const b = e.target.closest("[data-fatte]"); if (!b) return; S.fatte = b.dataset.fatte; update(); };
+$("con").onclick = e => { const b = e.target.closest("[data-con]"); if (!b) return; const n = b.dataset.con;
+  S.con.has(n) ? S.con.delete(n) : S.con.add(n); update(); };
+function renderDial(c) {
+  const R = 64, r0 = 19, top = Math.max(1, ...DIRS.map(d => c[d] || 0)), len = n => n && r0 + 2 + (R - r0 - 2) * Math.min(1, n / top);
+  $("dial").innerHTML = `<svg class="dial" viewBox="-90 -90 180 180" role="group" aria-label="Esposizione">${DIRS.map((d, i) => {
+    const on = S.exp.has(d), off = S.exp.size && !on, v = c[d] || 0, t = ALL.exp[d] || 0, [x, y] = pt(i * Math.PI / 4, 76), tip = `${d}: ${v} vie su ${t}`;
+    return `<g class="${on ? "on" : off ? "off" : ""}" style="--k:var(--e${SUN[i]})" data-exp="${d}" data-tip="${tip}" tabindex="0" role="button" aria-pressed="${on}" aria-label="${tip}">
+      <path class="hit" d="${wedge(i, R, r0, 3)}"/>${v ? `<path class="bar" d="${wedge(i, len(v), r0, 3)}"/>` : ""}<text x="${x}" y="${y}">${DIR_SHORT[i]}</text></g>`;
+  }).join("")}</svg>`;
+}
+
+/* ---------- eventi ---------- */
+$("adv").addEventListener("input", e => {
+  const {k, i} = e.target.dataset;
+  if (k && i !== undefined) {
+    const r = S.range[k], v = +e.target.value, was = eff(k);
+    if (NUMS[k]) { const g = STEP; if (+i === 0) r[0] = Math.min(v, +(r[1] - g).toFixed(2)); else r[1] = Math.max(v, +(r[0] + g).toFixed(2)); } // sempre un intervallo i due pollici non si toccano
+    else { r[i] = v; if (r[0] > r[1]) r[1 - i] = v; } // i due pollici non si incrociano
+    eff(k) === was ? syncControls() : render(true); // isteresi: il filtro non cambia finché il valore arrotondato resta lo stesso
+  }
+});
+// valore effettivo di uno slider (quello che usa inRange): due posizioni con lo stesso valore filtrano le stesse vie
+const eff = k => NUMS[k] ? S.range[k].map((p, i) => p === [0, last(k)][i] ? "-" : valAt(k, p)).join() : S.range[k].join();
+$("adv").addEventListener("change", e => {
+  if (e.target.dataset.scale) { const k = e.target.dataset.scale; e.target.checked ? S.off.delete(k) : S.off.add(k); update(); }
+  else if (e.target.dataset.k) update(e.target.dataset.k); // rilascio del pollice: lista subito e un passo nella cronologia
+});
+// quadrante: Invio o Spazio come il clic; il quadrante si ridisegna, quindi il focus torna sul settore
+document.addEventListener("keydown", e => {
+  const g = e.target.closest?.("#dial [data-exp]");
+  if (!g || (e.key !== "Enter" && e.key !== " ")) return;
+  e.preventDefault();
+  g.dispatchEvent(new MouseEvent("click", {bubbles: true}));
+  $("dial").querySelector(`[data-exp="${g.dataset.exp}"]`).focus();
+});
+let byMenu = false; // ordine scelto dal menu (true) o da un'intestazione di colonna
+$("sort").onchange = e => { S.sort = e.target.value; byMenu = true; update(); };
+$("grp").onchange = e => { S.grp = +e.target.value; update(); };
+$("dir").onclick = () => { S.dir = -S.dir; update(); };
+document.querySelector(".row").addEventListener("click", e => { const b = e.target.closest(".colh"); if (!b) return; // clic sull'intestazione: ordina per la colonna; di nuovo: inverte il verso
+  if (S.sort === b.dataset.sort && !byMenu) S.dir = -S.dir; else { S.sort = b.dataset.sort; S.dir = 1; } byMenu = false; update(); });
+document.addEventListener("click", e => {
+  const t = e.target.closest("button[data-i],[data-clear],[data-exp],[data-node]");
+  if (!t) return;
+  const d = t.dataset;
+  if (d.i !== undefined) { S.range[d.k] = [+d.i, +d.i + (NUMS[d.k] ? 1 : 0)]; S.off.delete(d.k); } // colonna numerica: dal suo bordo sinistro al destro
+  else if (d.clear) clear(d.clear);
+  else if (d.exp) S.exp.has(d.exp) ? S.exp.delete(d.exp) : S.exp.add(d.exp);
+  else if (d.node !== undefined) { const id = NODES[+d.node]?.id;
+    if (e.target.closest("[data-chev]")) tog.set(id, e.target.closest("[data-node]").getAttribute("aria-expanded") !== "true"); // chevron: apre o chiude, la zona scelta non cambia
+    else { tog.delete(id); pickNode(+d.node); } }
+  update();
+});
+// stelle del giudizio: clic o drag (puntatore), Invio o Spazio (tastiera, stelle intere); lo stesso valore di nuovo = spento
+function paintStars(v) { $("giud").classList.toggle("top", v > 5); for (const b of $("giud").children) { const i = +b.dataset.giud;
+  b.style.setProperty("--f", (i > 5 ? +(v >= i) : Math.min(1, Math.max(0, v - i + 1))) * 100 + "%"); b.setAttribute("aria-pressed", i <= v); } } // il "+" è pieno o vuoto
+// stella sotto il puntatore (metà sinistra = mezza), poi il primo valore dei dati da lì in su (2,5 → 3: stesse vie); il "+" = Stupenda
+const giudAt = e => { const bs = [...$("giud").children], b = bs.find(b => e.clientX < b.getBoundingClientRect().right) || bs.at(-1), i = +b.dataset.giud, r = b.getBoundingClientRect();
+  return i > 5 ? i : GV.find(v => v >= (e.clientX < r.left + r.width / 2 ? i - .5 : i)); }; // stella sotto il puntatore, metà sinistra = mezza
+let gdrag; // drag in corso: valore di partenza e se il valore è cambiato
+$("giud").addEventListener("pointerdown", e => { e.preventDefault(); $("giud").setPointerCapture(e.pointerId);
+  const v = giudAt(e); gdrag = {start: S.giud, moved: false}; $("giud").classList.add("drag"); if (v !== S.giud) { S.giud = v; render(true); } });
+$("giud").addEventListener("pointermove", e => { const v = giudAt(e);
+  if (!gdrag) return paintStars(v); // passaggio: anteprima
+  if (v !== S.giud) { gdrag.moved = true; S.giud = v; render(true); } });
+$("giud").addEventListener("pointerup", e => { if (!gdrag) return;
+  if (!gdrag.moved && gdrag.start === S.giud) S.giud = 0; // clic sul valore già scelto: spento
+  gdrag = null; $("giud").classList.remove("drag"); update("giud"); });
+$("giud").addEventListener("pointercancel", () => { gdrag = null; $("giud").classList.remove("drag"); update("giud"); });
+$("giud").addEventListener("pointerleave", () => gdrag || paintStars(S.giud));
+$("giud").addEventListener("click", e => { if (e.detail) return; const v = +e.target.dataset.giud; S.giud = S.giud === v ? 0 : v; update("giud"); }); // detail 0 = tastiera
+function clear(id) {
+  if (DIMS[id]) { S.range[id] = [0, last(id)]; S.off.delete(id); }
+  else if (id === "off") S.off.clear();
+  else if (id === "grado") for (const k of askScales()) S.range[k] = [0, last(k)];
+  else if (id.startsWith("sel:")) S.sel[id.slice(4)] = "";
+  else if (id === "exp") S.exp.clear();
+  else if (id === "giud") S.giud = 0;
+  else if (id === "fatte") S.fatte = "";
+  else if (id === "con") S.con.clear();
+  else if (id === "fatte+con") { S.fatte = ""; S.con.clear(); } // azzera della scheda Ripetizioni: stato e persone
+}
+$("reset2").onclick = () => { const {sort, dir, grp} = S; defaults(); Object.assign(S, {sort, dir, grp}); update(); };
+// "toggle" non risale il DOM: serve la fase di cattura
+$("list").addEventListener("click", e => {
+  const b = e.target.closest(".gh"); if (!b) return;
+  const on = b.getAttribute("aria-expanded") !== "true";
+  gopen.set(b.dataset.grp, on);
+  const gb = b.nextElementSibling;
+  if (on && "lazy" in gb.dataset) { gb.innerHTML = BODY.get(b.dataset.grp)(); delete gb.dataset.lazy; paint(gb); } // prima apertura: gruppi figli e righe complete
+  b.setAttribute("aria-expanded", on); gb.classList.toggle("shut", !on);
+  if (on) placeTot();
+  allIco();
+});
+// apri o chiudi tutte le pareti della lista: se ce n'è una chiusa si aprono tutte
+const allIco = () => { const c = !!$("list").querySelector(".gh[aria-expanded=false]"), a = $("all");
+  a.firstChild.textContent = c ? "unfold_more" : "unfold_less"; a.ariaLabel = a.dataset.tip = c ? "Apri tutti i gruppi" : "Chiudi tutti i gruppi"; a.hidden = !$("list").querySelector(".gh"); };
+$("all").onclick = () => { const on = !!$("list").querySelector(".gh[aria-expanded=false]"); for (const k of GRS.keys()) gopen.set(k, on); render(); }; // anche i gruppi dentro quelli chiusi
+$("list").addEventListener("toggle", e => { const id = +e.target.dataset.id; e.target.open ? open.add(id) : open.delete(id); }, true);
+addEventListener("popstate", () => { fromQS(); render(); });
+
+// mobile: apri e chiudi il pannello dei filtri
+$("openBtn").onclick = () => document.body.classList.add("filters-open");
+document.querySelectorAll("[data-close]").forEach(b => b.onclick = () => document.body.classList.remove("filters-open"));
+matchMedia("(max-width:900px)").addEventListener?.("change", e => { if (!e.matches) document.body.classList.remove("filters-open"); });
+
+localStorage.removeItem("theme"); // niente più tasto del tema: vale quello del sistema
+
+// tooltip unico per tutti gli elementi con data-tip
+const tip = $("tip");
+document.addEventListener("mousemove", e => {
+  const t = e.target.closest("[data-tip]");
+  if (!t) { tip.style.opacity = 0; return; }
+  tip.textContent = t.dataset.tip;
+  const x = Math.min(e.clientX + 12, innerWidth - tip.offsetWidth - 8);
+  tip.style.cssText = `opacity:1;left:${x}px;top:${e.clientY - 34}px`;
+});
+
+const parseTsv = t => { const [h, ...ls] = t.trim().split("\n").map(l => l.replace(/\r$/, "").split("\t"));
+  return ls.map(l => Object.fromEntries(h.map((k, i) => [k, (l[i] || "").trim()]))); };
+// i dati si leggono solo con l'API di GitHub e il token: senza accesso la pagina resta vuota
+const API = "https://api.github.com/repos/davidevecchi/valle-incantata/contents/";
+const VAULT = "AIodDYFQk7JtyVw0NJ380LCeSQuLfGcVP7ZqSBxxDt3nN3IhDQdzcYyW/UHsg6/OnafbQDnPv0vy4NLuk0BSfCRNCmh21WNUDzZAT+73BI0gNhdMtB1vRMsJp1zFDgNELvTr8GIaRoeqaHVfp4TFRck5D3AkjYsScQ/LN76L51vnNHU0noOosgY="; // token di GitHub cifrato con la password di accesso (scritto da tools/seal.mjs); vuoto = si accede col token
+const unseal = async pw => { const b = Uint8Array.from(atob(VAULT), c => c.charCodeAt(0)), e = new TextEncoder(); // PBKDF2 + AES-GCM, come in tools/seal.mjs: sale 16 byte, iv 12, poi il cifrato
+  const k = await crypto.subtle.deriveKey({name: "PBKDF2", salt: b.slice(0, 16), iterations: 6e5, hash: "SHA-256"}, await crypto.subtle.importKey("raw", e.encode(pw), "PBKDF2", false, ["deriveKey"]), {name: "AES-GCM", length: 256}, false, ["decrypt"]);
+  return new TextDecoder().decode(await crypto.subtle.decrypt({name: "AES-GCM", iv: b.slice(16, 28)}, k, b.slice(28))); };
+const lock = () => { localStorage.removeItem("vieGh"); localStorage.removeItem("vieUser"); document.documentElement.classList.add("lock"); };
+const tsv = f => fetch(API + f + "?ref=main", {headers: {Authorization: "Bearer " + localStorage.getItem("vieGh"), Accept: "application/vnd.github.raw+json"}, cache: "no-store"})
+  .then(r => { if (r.status === 401 || r.status === 403) throw r; return r.ok ? r.text() : ""; }).then(parseTsv); // file assente = tabella vuota
+// ripetizioni: tabella a parte (data/ripetizioni.tsv), una riga per ripetizione, più righe per via: Zona + Via (nome in forma di id) + i campi.
+// Si modificano nella scheda aperta (r.rip), restano in localStorage (finché non si cancellano i dati del sito) e vanno su GitHub (ghSave)
+const CF = ["Data ripetizione", "Amic3", "Note"];
+let ghI = "cloud_done"; // icona di salvataggio corrente, mostrata anche su ogni riga di ripetizione
+const me = () => localStorage.getItem("vieUser");
+let picking; // riga che sta scegliendo la data dal calendario (dopo il clic su "Da fare!")
+const nk = n => (n || "").trim().toLowerCase(), sameName = (a, b) => nk(a) === nk(b); // nomi senza maiuscole né spazi: "Mirco" = "mirco "
+const UNL = new WeakSet(); // righe di altri (solo Amic3) con il lucchetto aperto: restano aperte quando la riga si ridisegna
+const ripRow = p => { const o = p.own, mine = sameName(p.Utente, me()), w = o && (mine || UNL.has(p)), ic = o && dirtyRow(p) ? ghI : "cloud_done"; // l'icona di stato gira solo sulle righe da salvare // own = riga mia (Utente o Amic3 sono io); w = scritta da me: subito modificabile. Se ci sono solo come Amic3: lucchetto da aprire per scrivere; le altre (di chi ha vie in comune con me) solo da leggere
+  return `<div class="rip"><dl><dd class="ut">${esc(p.Utente || "")}</dd></dl>${CF.map(f => `<dl><dd>${isTodo(p) && p !== picking && f === CF[0] ? `<button type="button" class="cf todo" data-todo${w ? "" : " disabled"} title="Scegli la data">${TODO}</button>` : (f === "Note" ? `<textarea class="cf" data-f="${f}" rows="${(p[f] || "").split("\n").length}"${w ? "" : " disabled"}>${esc(p[f] || "")}</textarea>` : `<input class="cf" data-f="${f}"${f === "Data ripetizione" ? ` type="date" required` : ""}${w ? "" : " disabled"} value="${esc(p[f] || "")}">`)}</dd></dl>`).join("")}${o ? `<span class="rip-act">${mine ? `<button type="button" class="rip-del" aria-label="Elimina ripetizione">✕</button>` : `<button type="button" class="rip-ed" aria-pressed="${w}" aria-label="Modifica" title="Modifica (riga di ${esc(p.Utente || "")})"><span class="ms">${w ? "lock_open_right" : "lock_open"}</span></button>`}<span class="ms gs${rep(p) ? "" : " cand"}${ic === "progress_activity" ? " busy" : ""}">${ic}</span></span>` : `<span class="rip-act"><span class="rip-ed lk" title="Sola lettura (riga di ${esc(p.Utente || "")})"><span class="ms">lock_person</span></span></span>`}</div>`; };
+const hasDate = p => p[CF[0]] && p[CF[0]] !== TODO, mineAuth = p => p.own && sameName(p.Utente, me()); // mineAuth: l'ho scritta io (le altre sono mie solo perché sono tra gli Amic3)
+const cand = p => mineAuth(p) && hasDate(p) && !p.Amic3; // riga mia con la data ma senza Amic3: da completare
+const ripOk = r => !r.rip.some(cand); // finché c'è una riga da completare niente "Ripetuta +" né "Da fare!"
+const busyRow = (r, p) => r.rip.some(q => q !== p && cand(q)); // un'altra riga da completare: p non può diventarlo
+const repeated = r => r.rip.some(p => mineAuth(p) && hasDate(p)); // già ripetuta da me (riga scritta da me con la data): niente "Da fare!"; gli altri utenti e gli Amic3 non contano
+const todoMine = r => r.rip.some(p => mineAuth(p) && isTodo(p)); // "Da fare!" scritta da me (todo(r) conta anche quelle condivise)
+// una sola "Da fare!" mia per via: le righe vuote in più si scartano (resta quella con Amic3 o nota, se c'è)
+const dedupe = r => { const t = r.rip.filter(p => mineAuth(p) && isTodo(p)), keep = t.find(p => p.Amic3 || p.Note) || t[0]; r.rip = r.rip.filter(p => !t.includes(p) || p === keep || p.Amic3 || p.Note); };
+const rep = p => p.Amic3 || isTodo(p); // riga completa: data e Amic3, oppure "Da fare!" (senza data), che basta da sola; con la data e senza Amic3 è solo candidata
+const mineDone = p => p.own && p.Amic3 && !isTodo(p); // conta come ripetuta: data e Amic3
+const form = p => ({...p, [CF[0]]: p.Amic3 && p[CF[0]] ? p[CF[0]] : TODO}); // come si salva: con la data solo se c'è anche l'Amic3, se no "Da fare!" (la riga non si perde)
+const SAVED = new WeakMap(); // riga mia → come l'ultima volta su GitHub (form)
+const dirtyRow = p => SAVED.get(p) !== JSON.stringify(form(p)); // modificata e non ancora salvata
+const mineRows = r => r.rip.filter(p => p.own).sort((a, b) => dKey(b).localeCompare(dKey(a))).map(form); // sempre in ordine di data: il file e la firma non dipendono da come stanno le righe nella scheda
+const done = r => r.rip.some(mineDone); // via ripetuta da me: almeno una ripetizione completa mia
+const bm = r => { const n = r.rip.filter(mineDone).length, c = r.rip.some(cand); // ripetuta (rosso), candidata (contorno rosso), da fare (contorno arancio), niente (ombra)
+  return n ? `<span class="bm" role="img" aria-label="Ripetuta${n > 1 ? ` ${n} volte` : ""}">${n > 1 ? n : ""}</span>`
+    : c || todo(r) ? `<span class="bm sv${c ? " rd" : ""}" role="img" aria-label="${c ? "Da completare" : "Da fare!"}"></span>` : `<span class="bm no" aria-hidden="true"></span>`; };
+const paint = el => el.querySelectorAll(".gh").forEach(h => fat(h, GRS.get(h.dataset.grp))); // fasce appena scritte
+const fat = (gh, rs) => { const f = rs.filter(done).length, t = rs.filter(r => !done(r) && todo(r)).length; // parete: bordo rosso per la quota fatta, arancio per quella da fare, e "N fatte" sotto il numero di vie
+  const d = devicePixelRatio, H = gh.offsetHeight || 64, px = v => Math.round(v * d) / d + "px", h = n => n ? px(Math.max(2, n / rs.length * H)) : "0px"; // altezze a pixel interi del dispositivo: i bordi non sfumano
+  gh.classList.toggle("fatte", !!(f || t)); gh.style.setProperty("--p", h(f)); gh.style.setProperty("--q", h(t)); gh.style.setProperty("--gap", f && t ? Math.max(1, Math.round(d)) / d + "px" : "0px"); // tra le due, 1px
+  gh.querySelector(".gf").textContent = f ? `${f} ${f === 1 ? "fatta" : "fatte"}` : ""; };
+// AMICI = Utente e Amic3 di tutte le righe dove compaio io (come Utente o tra gli Amic3), tranne me.
+// Vale per chip, istogramma e righe visibili: vedo le mie righe e quelle scritte dai miei amici; quelle di chiunque altro no.
+const direct = p => isMine(p) ? who(p).filter(n => !sameName(n, me())) : [];
+const friendsOf = ps => { const m = new Map(); for (const p of ps) for (const n of direct(p)) m.has(nk(n)) || m.set(nk(n), n); return m; }; // chiave del nome → prima grafia
+let DISP = new Map(); const canon = n => DISP.get(nk(n)) ?? n; // amici di ora (chiave → grafia mostrata; maiuscole diverse = stessa persona)
+const who = p => [p.Utente, ...amici(p)].filter(Boolean); // chi compare in una riga: autore e Amic3
+const amici = p => (p.Amic3 || "").split(",").map(n => n.trim()).filter(Boolean);
+const slug = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const vid = r => r.Zona + "/" + slug(r.Via); // id della via: unico in vie.tsv
+const LS = JSON.parse(localStorage.getItem("vieRip") || "{}"); // id della via → lista delle ripetizioni; vale più del file, anche se vuota
+const TODO = "Da fare!"; // al posto della data: la via è in programma (con Amic3 = con chi; gli Amic3 la vedono)
+const isTodo = p => !p["Data ripetizione"] || p["Data ripetizione"] === TODO; // data vuota (o cancellata) = Da fare!
+const todo = r => r.rip.some(p => p.own && isTodo(p));
+const frRip = r => r.rip.filter(q => !q.own && !isTodo(q) && q.Amic3 && DISP.has(nk(q.Utente))); // ripetizioni fatte dagli amici (righe scritte da loro)
+const frY = r => { const ys = frRip(r).map(q => seaF(q["Data ripetizione"])).filter(x => x !== undefined); return ys.length ? Math.max(...ys) : undefined; }; // data della loro ultima ripetizione, come ripY
+const ripY = r => { const ys = r.rip.filter(mineDone).map(p => seaF(p["Data ripetizione"])).filter(x => x !== undefined); return ys.length ? Math.max(...ys) : undefined; }; // data dell'ultima ripetizione (seaF)
+const allOf = k => tally(rows, r => r.h[k] === undefined ? undefined : binOf(k, r.h[k])); // conteggi originali di un filtro numerico; vie senza dato: fuori dagli istogrammi
+// subito: segnalibro, parete (le sue righe sono tutte aperte) e conteggi delle Ripetizioni
+// ponytail: istogramma, filtro e lista si aggiornano al prossimo render (un render qui rifarebbe la lista e toglierebbe il focus dal campo)
+const sig = r => JSON.stringify(mineRows(r));
+const store = r => { const g = sig(r); if (g !== r.sig) { r.sig = g; LS[vid(r)] = mineRows(r); localStorage.setItem("vieRip", JSON.stringify(LS)); ghAuto(); } // cambia qualcosa di salvabile: browser e GitHub
+  r.n.rip = ripY(r); r.h.rip = ripH(r); ALL.rip = allOf("rip");
+  const s = $("list").querySelector(`[data-id="${r.id}"]>summary`);
+  s.querySelector(".bm").outerHTML = bm(r); s.parentNode.querySelector(".rip-add").disabled = !ripOk(r); syncTodo(s.parentNode, r);
+  for (let g = s.closest(".grp"); g; g = g.parentElement.closest(".grp")) fat(g.firstElementChild, GRS.get(g.firstElementChild.dataset.grp)); // il gruppo e quelli sopra
+  renderRip(); }; // solo i conteggi della scheda Ripetizioni; lista e altri filtri al prossimo render
+const dKey = p => isTodo(p) ? "~" : p[CF[0]]; // "Da fare!" prima, poi dalla data più recente
+const sortRip = r => r.rip.sort((a, b) => dKey(b).localeCompare(dKey(a))); // sul posto: l'indice in r.rip è quello delle righe nella scheda
+const ripsHtml = r => `${sortRip(r).length ? `<div class="rh"><dl><dt>Utente</dt></dl>${CF.map(f => `<dl><dt>${f}</dt></dl>`).join("")}<span></span></div>` : ""}${r.rip.map(ripRow).join("")}<div class="rip-btns"><button type="button" class="rip-add"${ripOk(r) ? "" : " disabled"}>Ripetuta <span class="ms">add</span></button><button type="button" class="rip-td"${ripOk(r) && !todo(r) && !repeated(r) ? "" : " disabled"}>Da fare! <span class="ms">add</span></button></div>`; // righe e bottoni della scheda
+// ridisegna solo la scheda della via (e il suo segnalibro): niente render della lista, i filtri non cambiano finché non si toccano
+const grow = t => { if (!t.scrollHeight) return; t.style.height = "auto"; t.style.height = t.scrollHeight + "px"; }; // altezza della nota secondo il testo (dove field-sizing non c'è); da chiusa non si misura
+$("list").addEventListener("toggle", e => e.target.matches?.("details") && e.target.open && e.target.querySelectorAll("textarea.cf").forEach(grow), true); // misura quando la scheda si apre
+const syncTodo = (d, r) => { const q = d.querySelector('[data-quick=""]'); q.ariaPressed = todo(r); q.hidden = repeated(r); q.disabled = todo(r) && !todoMine(r); // menu e bottone "Da fare!"
+  d.querySelector(".rip-td").disabled = repeated(r) || !ripOk(r) || todo(r); };
+const redraw = (r, keep) => { const d = $("list").querySelector(`details[data-id="${r.id}"]`); if (!keep) { d.open = true; open.add(r.id); } // keep: la scheda resta com'è
+  d.querySelector(".rips").innerHTML = ripsHtml(r); d.querySelector(".bm").outerHTML = bm(r); syncTodo(d, r); d.querySelectorAll("textarea.cf").forEach(grow); };
+const addTodo = r => { if (repeated(r)) return; r.rip.push({Utente: me(), own: true, "Data ripetizione": TODO}); store(r); redraw(r); }; // riga "Da fare!", scheda aperta
+const ripOf = el => { const d = el.closest(".rip"), r = rows[el.closest("[data-id]").dataset.id]; return [r, d, d && [...d.parentNode.querySelectorAll(":scope > .rip")].indexOf(d)]; }; // via, riga, indice in r.rip
+// segnalibro: clic = scheda aperta con una ripetizione nuova, cursore sulla data; menu: "Oggi" / "Ieri" = una ripetizione con quella data, scheda aperta
+$("list").addEventListener("click", e => { if (!e.target.closest(".bmw")) return;
+  e.preventDefault(); // il clic sta nel summary: la via si apre qui sotto, non si chiude
+  const q = e.target.closest("[data-quick]"), det = e.target.closest("details"), r = rows[det.dataset.id];
+  if (!q) { det.open = true; return det.querySelector(".rip-add").click(); }
+  if (!q.dataset.quick) { const i = r.rip.findIndex(p => p.own && isTodo(p) && sameName(p.Utente, me())); // Da fare!: una riga con "Da fare!" al posto della data, o la toglie
+    if (!todo(r)) addTodo(r); else if (i < 0) return; else { r.rip.splice(i, 1); store(r); redraw(r, true); }
+    det.style.display = ok(r) ? "" : "none"; return; } // tolta solo la mia riga "Da fare!" (una); quella di altri, condivisa, non si tocca; la scheda non si apre
+  const d = new Date(); d.setDate(d.getDate() - q.dataset.quick);
+  const p = r.rip.find(p => mineAuth(p) && isTodo(p)); if (busyRow(r, p)) return; // una ripetizione senza data (riga nuova): prende la data, invece di aggiungerne un'altra
+  if (p) p["Data ripetizione"] = d.toLocaleDateString("sv"); else r.rip.push({Utente: me(), own: true, "Data ripetizione": d.toLocaleDateString("sv")}); store(r); redraw(r); }); // "sv" = AAAA-MM-GG, nel fuso locale
+// calendario: apre il selettore sulla data di una riga. Col calendario aperto non si fa nulla (non c'è modo di saperlo dalla pagina);
+// quando il campo perde il fuoco ancora vuoto (clic altrove) la riga torna "Da fare!"
+const pickDate = (p, c) => { picking = p; c.focus(); c.showPicker?.();
+  c.addEventListener("focusout", () => setTimeout(() => { // attimo di tolleranza: il calendario può togliere e ridare il fuoco
+    if (picking !== p) return; if (document.activeElement === c) return; picking = null;
+    if (c.isConnected && !c.value) { const [r, d] = ripOf(c); dedupe(r); r.rip.includes(p) ? d.outerHTML = ripRow(p) : redraw(r, true); store(r); } }, 200)); };
+$("list").addEventListener("click", e => { const b = e.target.closest("[data-todo]"); if (!b) return; // "Da fare!" nella data → calendario
+  const [r, d, i] = ripOf(b), p = r.rip[i]; if (busyRow(r, p)) return; // prima si completa l'altra riga
+  picking = p; d.insertAdjacentHTML("afterend", ripRow(p)); const n = d.nextElementSibling; d.remove();
+  pickDate(p, n.querySelector("input")); });
+const addRip = r => { const n = {Utente: me(), own: true}; r.rip.push(n); picking = n; redraw(r); // "Ripetuta +": riga nuova col calendario aperto; si salva alla prima modifica
+  pickDate(n, $("list").querySelector(`details[data-id="${r.id}"]`).querySelectorAll(".rips > .rip")[r.rip.indexOf(n)].querySelector('input[data-f="Data ripetizione"]')); };
+$("list").addEventListener("click", e => { const b = e.target.closest("button.rip-ed"); if (!b) return; // lucchetto: riga scritta da altri, sola lettura finché non si apre
+  const [r, d, i] = ripOf(b), p = r.rip[i]; UNL.has(p) ? UNL.delete(p) : UNL.add(p); d.outerHTML = ripRow(p); });
+$("list").addEventListener("input", e => {
+  const f = e.target.dataset.f; if (!f) return;
+  const [r, d, i] = ripOf(e.target);
+  r.rip[i][f] = (f === "Note" ? e.target.value.replace(/[\t\r]+/g, " ") : e.target.value.replace(/[\t\r\n]+/g, " ")).trim(); // niente tab: romperebbero il TSV; gli a capo della nota si salvano come \n
+  if (f === "Note") grow(e.target);
+  if (f === CF[0] && !e.target.value) { picking = null; const q = r.rip[i]; dedupe(r); r.rip.includes(q) ? d.outerHTML = ripRow(q) : redraw(r, true); } // data cancellata = Da fare!, ma una sola: l'eventuale riga vuota in più sparisce // data cancellata = Da fare!, subito: niente "gg/mm/aaaa"
+  store(r);
+  e.target.closest(".rip")?.querySelector(".gs").classList.toggle("cand", !rep(r.rip[i])); // l'icona di salvataggio solo sulle righe complete
+});
+$("list").addEventListener("click", e => {
+  const b = e.target.closest(".rip-add, .rip-td, .rip-del"); if (!b) return;
+  const [r, d, i] = ripOf(b);
+  if (b.matches(".rip-td")) return addTodo(r);
+  if (b.matches(".rip-add")) return addRip(r);
+  r.rip.splice(i, 1); d.remove(); store(r); // ✕: elimina la riga
+});
+// file = righe degli altri (come stanno su GitHub, riletto a ogni salvataggio) + le mie: solo le vie toccate qui (LS), solo ripetizioni complete
+const TCOLS = ["Utente", "Zona", "Via", ...CF];
+const isMine = p => sameName(p.Utente, me()) || amici(p).some(n => sameName(n, me()));
+const tsvOut = (remote, T) => [TCOLS, ...[
+  ...parseTsv(remote).map(p => ({...p, Utente: p.Utente || "Davide"})).filter(p => !(T.has(p.Zona + "/" + p.Via) && isMine(p))), // le righe mie delle vie toccate si rifanno; le altre restano, anche quelle che non vedo
+  ...rows.filter(r => T.has(vid(r))).flatMap(r => mineRows(r).map(p => ({...p, Note: (p.Note || "").replace(/\n/g, "\\n"), Zona: r.Zona, Via: slug(r.Via)})))
+].map(p => TCOLS.map(k => p[k] || ""))].map(l => l.join("\t")).join("\n") + "\n";
+// salva su GitHub: commit di data/ripetizioni.tsv su main con l'API contents. Token fine-grained (solo questo repo, Contents: read and write), chiesto una volta e tenuto in localStorage
+const GH = API + "data/ripetizioni.tsv";
+// icona del tasto: progress_activity (gira) = da salvare o in corso, cloud_done = salvato, cloud_off = errore
+const ghIcon = (i, tip) => { ghI = i;
+  document.querySelectorAll(".gs").forEach(e => { let x = i; // solo le righe da salvare seguono lo stato
+    if (e.closest(".rip") && i !== "cloud_done") { const [r, , k] = ripOf(e), q = r.rip[k]; x = q && dirtyRow(q) ? i : "cloud_done"; } // q manca se la riga è stata appena tolta e la scheda non è ancora ridisegnata
+    e.textContent = x; e.title = x === i ? tip || "" : ""; e.classList.toggle("busy", x === "progress_activity"); }); };
+let ghQ = Promise.resolve(); // un salvataggio alla volta: ognuno legge lo sha lasciato dal precedente
+const ghSave = loud => ghQ = ghQ.then(async () => {
+  const tok = localStorage.getItem("vieGh"); if (!tok) return;
+  const h = {Authorization: "Bearer " + tok, Accept: "application/vnd.github+json"}, snap = {...LS}, T = new Set(Object.keys(snap));
+  ghIcon("progress_activity", "Salvataggio su GitHub…");
+  try {
+    for (let n = 0; ; n++) { // se un altro ha salvato nel frattempo (409/422) rilegge e riprova una volta
+      const g = await fetch(GH + "?ref=main", {headers: h, cache: "no-store"}); let sha, old = new Uint8Array(0);
+      if (g.status !== 404) { if (!g.ok) throw g; const j = await g.json(); sha = j.sha; old = Uint8Array.from(atob(j.content.replace(/\n/g, "")), c => c.charCodeAt(0)); } // 404 = file ancora da creare
+      const b = new TextEncoder().encode(tsvOut(new TextDecoder().decode(old), T));
+      if (b.length === old.length && b.every((c, i) => c === old[i])) break; // niente di nuovo: nessun commit
+      const r = await fetch(GH, {method: "PUT", headers: h, body: JSON.stringify({message: "ripetizioni (" + me() + ")", branch: "main", sha, content: btoa(Array.from(b, c => String.fromCharCode(c)).join(""))})});
+      if (r.ok) break; if (n || (r.status !== 409 && r.status !== 422)) throw r; }
+    for (const r of rows) if (T.has(vid(r)) && LS[vid(r)] === snap[vid(r)]) { delete LS[vid(r)]; r.rip.forEach(p => p.own && SAVED.set(p, JSON.stringify(form(p)))); } // su GitHub: il file vale più del browser; restano solo le vie modificate nel frattempo
+    localStorage.setItem("vieRip", JSON.stringify(LS));
+    ghIcon("cloud_done", "Salvato su GitHub");
+  } catch (e) { if (e.status === 401) lock(); // token sbagliato: lo richiede la prossima volta (403 può essere solo il limite di richieste)
+    ghIcon("cloud_off", `GitHub: errore ${e.status ?? e.message}`); if (loud) alert(`GitHub: errore ${e.status ?? e.message}.`); }
+});
+addEventListener("online", () => Object.keys(LS).length && ghAuto()); // rete tornata: riprova i salvataggi rimasti
+// salvataggio automatico, col token già dato: 1,5 s dopo l'ultima modifica
+let ghT;
+const ghAuto = () => { if (!localStorage.getItem("vieGh")) return; ghIcon("progress_activity", "Salvataggio su GitHub…"); clearTimeout(ghT); ghT = setTimeout(ghSave, 1500); };
+
+/* ricerca globale: vie per nome, zone (ogni livello dell'albero) per nome; Invio o clic sceglie */
+const fold = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); // stessa lunghezza per le lettere accentate
+let QZ, QH = [];
+const hit = (t, ws) => { const f = fold(t), m = new Array(t.length).fill(0); for (const w of ws) for (let i = f.indexOf(w); i >= 0; i = f.indexOf(w, i + 1)) m.fill(1, i, i + w.length); return [...t].map((c, i) => m[i] ? `<mark>${esc(c)}</mark>` : esc(c)).join("").replace(/<\/mark><mark>/g, ""); };
+function search(q) {
+  const ws = fold(q).split(/\s+/).filter(Boolean); if (!ws.length) return [];
+  const all = (t) => { const f = fold(t); return ws.every(w => f.includes(w)); };
+  QZ ??= (() => { const z = new Map(); for (const r of rows) SELECTS.forEach((f, i) => { if (!r[f]) return; const k = i + SELECTS.slice(0, i + 1).map(g => r[g]).join("\u0001"), e = z.get(k) || z.set(k, {r, i, n: 0}).get(k); e.n++; }); return [...z.values()]; })();
+  const zs = QZ.filter(e => all(e.r[SELECTS[e.i]])).sort((a, b) => a.i - b.i || b.n - a.n).slice(0, 6); // ponytail: ordine per livello e numero di vie; niente punteggio, basta finché sono poche centinaia
+  const vs = rows.filter(r => all(r.Via)).sort((a, b) => (fold(b.Via).startsWith(ws[0]) - fold(a.Via).startsWith(ws[0])) || coll.compare(a.Via, b.Via)).slice(0, 8);
+  const out = [];
+  if (zs.length) out.push(`<div class="sec">Zone</div>`, ...zs.map(e => ({z: e, h: `<span class="nm">${hit(e.r[SELECTS[e.i]], ws)}</span><span class="p">${esc(SELECTS.slice(0, e.i).map(f => e.r[f]).filter(Boolean).join(" › "))}</span><span class="m">${fmt(e.n)} ${e.n === 1 ? "via" : "vie"}</span>`})));
+  if (vs.length) out.push(`<div class="sec">Vie</div>`, ...vs.map(r => ({v: r, h: `<span class="nm">${hit(r.Via, ws)}</span><span class="p">${esc(r["G. libera"] || "")}</span><span class="m">${esc([...SELECTS].reverse().map(f => r[f]).find(Boolean) || "")}${r.Comune ? " · " + esc(r.Comune) : ""}</span>`})));
+  return out;
+}
+function showQ() {
+  const q = $("q").value, res = search(q); QH = res.filter(x => typeof x === "object");
+  $("qres").innerHTML = res.length ? res.map(x => typeof x === "string" ? x : `<div class="it" role="option" data-qi="${QH.indexOf(x)}">${x.h}</div>`).join("") : q.trim() ? `<div class="none">Nessun risultato</div>` : "";
+  $("qres").hidden = !q.trim(); $("q").setAttribute("aria-expanded", !!q.trim()); moveQ(0, true);
+}
+function moveQ(d, reset) {
+  const its = [...$("qres").querySelectorAll(".it")]; if (!its.length) return;
+  const i = reset ? 0 : (its.findIndex(e => e.classList.contains("sel")) + d + its.length) % its.length;
+  its.forEach((e, j) => e.classList.toggle("sel", j === i)); its[i].scrollIntoView({block: "nearest"});
+}
+function chooseQ(x) {
+  if (!x) return;
+  const r = (x.z || {}).r || x.v, lv = x.z ? x.z.i : SELECTS.length - 1;
+  SELECTS.forEach((f, j) => S.sel[f] = j <= lv ? r[f] || "" : "");
+  if (x.v) { // la via deve restare visibile: se i filtri la nascondono, si azzerano (restano ordine e zona)
+    if (!ok(x.v)) { const {sort, dir, grp, sel} = S; defaults(); Object.assign(S, {sort, dir, grp, sel}); }
+    open.add(x.v.id);
+  }
+  $("qres").hidden = true; $("q").value = ""; $("q").blur(); update();
+  if (!x.v) return;
+  const find = () => document.querySelector(`#list [data-id="${x.v.id}"]`);
+  for (let b; !find() && (b = [...$("list").querySelectorAll(".gh[aria-expanded=false]")].find(b => GRS.get(b.dataset.grp).includes(x.v))); ) b.click(); // gruppi chiusi intorno alla via: si aprono, da fuori a dentro
+  find()?.scrollIntoView({block: "center"});
+}
+$("q").addEventListener("input", showQ);
+$("q").addEventListener("focus", () => $("q").value.trim() && showQ());
+$("q").addEventListener("keydown", e => {
+  if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); moveQ(e.key === "ArrowDown" ? 1 : -1); }
+  else if (e.key === "Enter") chooseQ(QH[[...$("qres").querySelectorAll(".it")].findIndex(x => x.classList.contains("sel"))]);
+  else if (e.key === "Escape") { $("qres").hidden = true; $("q").blur(); }
+});
+$("qres").addEventListener("mousedown", e => { e.preventDefault(); const i = e.target.closest("[data-qi]"); if (i) chooseQ(QH[+i.dataset.qi]); }); // mousedown: il campo non perde il focus prima del clic
+$("q").addEventListener("blur", () => $("qres").hidden = true);
+document.addEventListener("keydown", e => { if (e.key === "/" && !e.target.closest("input,textarea,select,[contenteditable]")) { e.preventDefault(); $("q").focus(); } });
+// righe del file: le mie (Utente o Amic3 sono io) e quelle scritte dai miei amici (vedi direct); le altre non si vedono
+const loadRip = rip => {
+  const all = rip.map(p => ({...p, Utente: p.Utente || "Davide", Note: (p.Note || "").replace(/\\n/g, "\n")}));
+  const fr = friendsOf([...all, ...Object.values(LS).flat()]); // amici diretti, dal file e dalle mie modifiche non ancora salvate
+  const R = Object.groupBy(all.filter(p => isMine(p) || fr.has(nk(p.Utente))), // le mie righe e quelle scritte dai miei amici
+    p => p.Zona + "/" + p.Via);
+  for (const r of rows) { const f = R[vid(r)] || []; // altri prima, poi le mie: dal browser (più recenti) o dal file
+    const mine = (LS[vid(r)] || f.filter(isMine)).map(p => ({Utente: me(), ...p, own: true}));
+    if (!LS[vid(r)]) mine.forEach(p => SAVED.set(p, JSON.stringify(form(p)))); // dal file: già salvate; dal browser: ancora da salvare
+    r.rip = [...f.filter(p => !isMine(p)), ...mine]; dedupe(r); sortRip(r); }
+};
+// righe degli altri aggiornate quando si torna sulla scheda (al massimo una volta al minuto); le mie modifiche non salvate restano in LS
+let lastRef = Date.now();
+document.addEventListener("visibilitychange", () => { if (document.hidden || !rows.length || Date.now() - lastRef < 60000) return; lastRef = Date.now();
+  tsv("data/ripetizioni.tsv").then(rip => { loadRip(rip); for (const r of rows) { r.n.rip = ripY(r); r.h.rip = ripH(r); r.sig = sig(r); } ALL.rip = allOf("rip"); render(); }).catch(() => {}); });
+const USERS = [
+  "davide",
+  "lusss",
+]; // utenti ammessi: nome senza spazi, in minuscolo (nk)
+const boot = () => Promise.all([tsv("data/vie.tsv"), tsv("data/zone.tsv"), tsv("data/ripetizioni.tsv")]).then(([vie, zone, rip]) => {
+  if (!USERS.includes(nk(me()))) return lock(); // nome tolto dalla lista: si rientra
+  const Z = Object.fromEntries(zone.map(z => [z.Zona, z]));
+  PREP = Object.fromEntries(zone.filter(z => z.Prep).map(z => [z.Settore || z.Parete || z.Sottogruppo || z.Gruppo || z.Monti, z.Prep]));
+  rows = vie.map(v => ({...v, ...Z[v.Zona], rip: []})); loadRip(rip);
+  const y = seaOf(new Date().toLocaleDateString("sv")), y0 = Math.floor(Math.min(y - 19, ...rows.map(ripY).filter(Boolean)) / 4) * 4 - 1; // stagioni della linea del tempo: "Mai" (y0), poi almeno le ultime 20 da una primavera, fino a questa
+  NUMS.rip.steps = Array.from({length: y - y0 + 1}, (_, i) => y0 + i);
+  rows.forEach(prep);
+  for (const k in GRADES) ALL[k] = tally(rows, r => maxOf(r, k));
+  ALL.exp = tally(rows, r => r.exp);
+  inherit();
+  for (const r of rows) { r.h.rip = ripH(r); r.sig = sig(r); }
+  for (const k in NUMS) ALL[k] = allOf(k);
+  build();
+  fromQS();
+  render();
+  if (Object.keys(LS).length) ghAuto(); // modifiche del browser non ancora su GitHub (salvataggio fallito o pagina chiusa)
+}).catch(e => { if (e.status === 401 || e.status === 403) lock(); else throw e; });
+$("pwT").onclick = e => { const i = $("loginF").k, on = i.type === "password"; i.type = on ? "text" : "password"; e.currentTarget.textContent = on ? "visibility_off" : "visibility"; e.currentTarget.setAttribute("aria-pressed", on); };
+$("loginF").onsubmit = async e => { e.preventDefault();
+  const f = e.target, usr = f.u.value.trim(), pw = f.k.value.trim(), err = t => { $("loginE").textContent = t; }; err("");
+  const tok = VAULT ? await unseal(pw).catch(() => pw) : pw; // password giusta = il token; altrimenti si prova il testo come token
+  const r = await fetch(API + "data?ref=main", {headers: {Authorization: "Bearer " + tok}}).catch(() => 0); // la chiave deve leggere i dati
+  if (!r) return err("GitHub non raggiungibile.");
+  const u = USERS.includes(nk(usr)), p = r.ok; // si controllano sempre entrambi, il messaggio dice quale è sbagliato
+  if (!u || !p) return err(!u && !p ? "Utente e password errati." : !u ? "Utente errato." : "Password errata.");
+  localStorage.setItem("vieGh", tok); localStorage.setItem("vieUser", usr); document.documentElement.classList.remove("lock"); boot(); };
+if (localStorage.getItem("vieGh") && localStorage.getItem("vieUser")) { document.documentElement.classList.remove("lock"); boot(); }
+
+// parole della frase, briciole e ordinamento: con il mouse si apre il menu .menu invece di quello nativo (tastiera e touch restano nativi)
+const menu = $("menu");
+const dp = (v, f = Math.round) => f(v * devicePixelRatio) / devicePixelRatio; // su pixel interi del dispositivo
+// mousedown blocca il menu nativo; il popover si apre al click, dopo il pointerup (aperto prima, il light dismiss lo chiude subito)
+const ours = e => !e.button && matchMedia("(pointer:fine)").matches && e.target.closest("select.tok, #sort, #grp");
+// menu già aperto da questa select: il light dismiss lo chiude al pointerup, il click non deve riaprirlo
+document.addEventListener("mousedown", e => { const s = ours(e); if (s) { e.preventDefault(); menu.was = s === menu.sel && menu.matches(":popover-open"); } });
+document.addEventListener("click", e => {
+  const s = ours(e);
+  if (!s || menu.was) return;
+  menu.sel?.classList.remove("open"); // il toggle "closed" del menu di prima arriva dopo (o si fonde con "open"): spegni qui la parola di prima
+  menu.sel = s; // niente focus(): in Firefox accende :focus-visible e il bordo
+  menu.style.setProperty("--c", getComputedStyle(s).getPropertyValue("--c"));
+  const btn = (v, t, on, ph, n) => `<button type="button" data-v="${esc(v)}" class="${on ? "on" : ""}${ph ? " ph" : ""}${n == 0 && n !== undefined ? " zero" : ""}">${esc(t)}${n !== undefined ? `<span class="n">${n}</span>` : ""}</button>`;
+  const item = o => btn(o.value, o.dataset.m || o.text, o.selected || "on" in o.dataset, !o.index && s.matches(".tok"), o.dataset.n); // segnaposto = prima voce, anche con valore "0"
+  // voci con profondità (data-d, albero delle zone): ogni nodo con figli apre a lato il suo sottomenu
+  const nest = (os, d) => { let h = ""; for (let i = 0, j; i < os.length; i = j) { for (j = i + 1; j < os.length && +os[j].dataset.d > d; j++); const sub = os.slice(i + 1, j); h += sub.length ? `<div class="grp">${item(os[i])}<div class="subs">${nest(sub, d + 1)}</div></div>` : item(os[i]); } return h; };
+  const os = [...s.options].filter(o => !o.disabled);
+  const tree = os.some(o => o.dataset.d); menu.classList.toggle("zm", tree); menu.classList.toggle("gm", s.id === "grp"); menu.classList.toggle("so", !!s.closest(".sortbox")); // non "tree": è la classe della barra laterale
+  menu.innerHTML = tree ? nest(os, 0) : os.map(item).join("");
+  const r = s.getBoundingClientRect();
+  const g = 6;
+  menu.style.left = dp(r.left) + "px"; menu.style.top = dp(r.bottom + g) + "px"; // pixel del dispositivo interi: i bordi dei sottomenu si sovrappongono esatti
+  menu.style.width = menu.style.height = ""; menu.showPopover(); const mr = menu.getBoundingClientRect(); menu.style.width = dp(mr.width, Math.ceil) + "px"; menu.style.height = dp(mr.height, Math.floor) + "px"; s.classList.add("open"); // parola in stato hover finché il menu è aperto
+  const h = menu.offsetHeight; if (r.bottom + g + h > innerHeight) menu.style.top = dp(Math.max(6, r.top - g - h)) + "px"; // niente spazio sotto: sopra
+});
+menu.addEventListener("click", e => {
+  const b = e.target.closest("button"), s = menu.sel;
+  if (!b) return;
+  menu.hidePopover();
+  if (s.value !== b.dataset.v) { s.value = b.dataset.v; s.dispatchEvent(new Event("change", {bubbles: true})); }
+});
+addEventListener("scroll", e => !menu.contains(e.target) && menu.matches(":popover-open") && menu.hidePopover(), true); // la lista stessa può scorrere
+menu.addEventListener("mouseover", e => { // cascata: il sottomenu accanto al suo nodo, dentro la finestra
+  const g = e.target.closest(".grp"); if (!g || menu.classList.contains("gm")) return; // raggruppa per: in riga, solo CSS
+  // stesso verso del livello sopra (a destra dal menu); cambia verso solo se non c'è spazio. Bordo sopra bordo: -1 / +1
+  const sb = g.querySelector(":scope>.subs"), up = g.parentElement, p = up.getBoundingClientRect(), t = g.getBoundingClientRect().top;
+  sb.style.width = sb.style.height = ""; const sr = sb.getBoundingClientRect(), sw = dp(sr.width, Math.ceil);
+  sb.style.width = sw + "px"; sb.style.height = dp(sr.height, Math.floor) + "px"; // anche l'altezza su pixel interi: bordo sotto netto
+  // bordo sopra bordo: si sposta di quanto è largo il bordo disegnato (con zoom 144% 1px CSS = 1 pixel del dispositivo, non 1,44)
+  const bw = parseFloat(getComputedStyle(sb).borderTopWidth);
+  const left = up.dataset.dir === "l" ? p.left - sw + bw >= 0 : p.right - bw + sw > innerWidth;
+  sb.dataset.dir = left ? "l" : "r";
+  const x = dp(left ? p.left - sw + bw : p.right - bw), y = dp(Math.max(6, Math.min(t - bw, innerHeight - sb.offsetHeight - 6)));
+  sb.style.left = x + "px"; sb.style.top = y + "px";
+  const a = sb.getBoundingClientRect(); // alcuni browser misurano il fixed dal menu (popover), non dalla finestra: correggi lo scarto (1px per bordo)
+  sb.style.left = x + (x - a.left) + "px"; sb.style.top = y + (y - a.top) + "px";
+});
+menu.addEventListener("toggle", e => e.newState === "closed" && menu.sel?.classList.remove("open"));
+addEventListener("resize", () => menu.matches(":popover-open") && menu.hidePopover());
+</script>
+</body>
+</html>
